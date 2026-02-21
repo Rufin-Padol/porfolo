@@ -1,0 +1,133 @@
+<section id="projects" class="relative min-h-screen py-8 sm:py-12 lg:py-20 overflow-x-hidden bg-gradient-to-b from-black via-blue-950/5 to-black">
+      
+      <!-- Particle Background -->
+      <canvas #particleCanvas class="absolute inset-0 opacity-20 pointer-events-none"></canvas>
+
+      <!-- Floating Code Snippets -->
+      <div class="absolute inset-0 opacity-[0.02] pointer-events-none overflow-x-hidden hidden lg:block">
+        <div class="absolute top-20 left-10 animate-float-slow font-mono text-tech-blue text-xs">
+          <pre>{{ codeSnippets[0] }}</pre>
+        </div>
+        <div class="absolute top-40 right-20 animate-float-slower font-mono text-purple-400 text-xs">
+          <pre>{{ codeSnippets[1] }}</pre>
+        </div>
+        <div class="absolute bottom-40 left-1/4 animate-float font-mono text-green-400 text-xs">
+          <pre>{{ codeSnippets[2] }}</pre>
+        </div>
+      </div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+        
+        <!-- Header Section -->
+        <div class="text-center mb-6 sm:mb-12 lg:mb-16">
+          <div class="inline-block mb-2 sm:mb-4">
+            <span class="px-3 sm:px-4 py-1.5 sm:py-2 bg-tech-blue/10 border border-tech-blue/30 rounded-full text-tech-blue text-[10px] sm:text-sm font-mono animate-pulse">
+              💼 PORTFOLIO
+            </span>
+          </div>
+          
+          <h2 class="text-2xl sm:text-4xl lg:text-6xl font-bold mb-2 sm:mb-4 lg:mb-6 px-4">
+            <span class="bg-gradient-to-r from-white via-tech-blue to-purple-400 bg-clip-text text-transparent animate-gradient">
+              {{ globalMetrics().deployed }}+ Projets
+            </span>
+            <br class="sm:hidden"/>
+            <span class="text-white text-xl sm:text-3xl lg:text-5xl"> En Production</span>
+          </h2>
+          
+          <p class="text-xs sm:text-lg lg:text-xl text-gray-400 max-w-3xl mx-auto px-4 leading-relaxed">
+            Des solutions métier complètes. De l'analyse UML au déploiement cloud.
+            <span class="block mt-1 sm:mt-2 text-tech-blue font-mono text-[10px] sm:text-base">Code → Test → Deploy → Impact</span>
+          </p>
+        </div>
+
+        <!-- Live Metrics Dashboard -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-4 mb-6 sm:mb-12 max-w-5xl mx-auto">
+          <div class="relative group">
+            <div class="absolute inset-0 bg-gradient-to-r from-tech-blue to-purple-500 rounded-lg sm:rounded-xl blur-lg opacity-0 group-hover:opacity-50 transition-opacity duration-500"></div>
+            <div class="relative bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-md border border-white/20 rounded-lg sm:rounded-xl p-2 sm:p-6 text-center hover:scale-105 transition-all duration-300">
+              <div class="text-xl sm:text-4xl font-bold text-tech-blue mb-0.5 sm:mb-2 font-mono">{{ globalMetrics().total }}</div>
+              <div class="text-[9px] sm:text-sm text-gray-400 uppercase tracking-wider">Total</div>
+              <div class="absolute top-1 right-1 w-1.5 h-1.5 sm:w-2 sm:h-2 bg-tech-blue rounded-full animate-ping"></div>
+            </div>
+          </div>
+
+          <div class="relative group">
+            <div class="absolute inset-0 bg-gradient-to-r from-green-400 to-emerald-500 rounded-lg sm:rounded-xl blur-lg opacity-0 group-hover:opacity-50 transition-opacity duration-500"></div>
+            <div class="relative bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-md border border-white/20 rounded-lg sm:rounded-xl p-2 sm:p-6 text-center hover:scale-105 transition-all duration-300">
+              <div class="text-xl sm:text-4xl font-bold text-green-400 mb-0.5 sm:mb-2 font-mono">{{ globalMetrics().deployed }}</div>
+              <div class="text-[9px] sm:text-sm text-gray-400 uppercase tracking-wider">Live</div>
+              <div class="absolute top-1 right-1 w-1.5 h-1.5 sm:w-2 sm:h-2 bg-green-400 rounded-full animate-pulse"></div>
+            </div>
+          </div>
+
+          <div class="relative group">
+            <div class="absolute inset-0 bg-gradient-to-r from-orange-400 to-yellow-500 rounded-lg sm:rounded-xl blur-lg opacity-0 group-hover:opacity-50 transition-opacity duration-500"></div>
+            <div class="relative bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-md border border-white/20 rounded-lg sm:rounded-xl p-2 sm:p-6 text-center hover:scale-105 transition-all duration-300">
+              <div class="text-xl sm:text-4xl font-bold text-orange-400 mb-0.5 sm:mb-2 font-mono">{{ globalMetrics().development }}</div>
+              <div class="text-[9px] sm:text-sm text-gray-400 uppercase tracking-wider">Dev</div>
+              <div class="absolute top-1 right-1 w-1.5 h-1.5 sm:w-2 sm:h-2 bg-orange-400 rounded-full animate-bounce"></div>
+            </div>
+          </div>
+
+          <div class="relative group">
+            <div class="absolute inset-0 bg-gradient-to-r from-purple-400 to-pink-500 rounded-lg sm:rounded-xl blur-lg opacity-0 group-hover:opacity-50 transition-opacity duration-500"></div>
+            <div class="relative bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-md border border-white/20 rounded-lg sm:rounded-xl p-2 sm:p-6 text-center hover:scale-105 transition-all duration-300">
+              <div class="text-xl sm:text-4xl font-bold text-purple-400 mb-0.5 sm:mb-2 font-mono">3K+</div>
+              <div class="text-[9px] sm:text-sm text-gray-400 uppercase tracking-wider">Users</div>
+              <div class="absolute top-1 right-1 w-1.5 h-1.5 sm:w-2 sm:h-2 bg-purple-400 rounded-full animate-ping"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="flex flex-wrap justify-center gap-1.5 sm:gap-3 mb-6 sm:mb-12 px-2">
+          @for (filter of filters(); track filter.id) {
+            <button
+              (click)="setActiveFilter(filter.id)"
+              [class]="getFilterClasses(filter.id === activeFilter())"
+            >
+              <span class="hidden sm:inline text-sm sm:text-base">{{ filter.icon }}</span>
+              <span class="text-[10px] sm:text-sm font-bold">{{ filter.label }}</span>
+              <span class="ml-1 text-[9px] sm:text-xs opacity-70 font-mono">({{ filter.count }})</span>
+            </button>
+          }
+        </div>
+
+        <!-- Projects Grid -->
+        <div class="space-y-3 sm:space-y-4 lg:grid lg:grid-cols-2 lg:gap-6 lg:space-y-0">
+          @for (project of filteredProjects(); track project.id) {
+            <app-project-card 
+              [project]="project"
+              (viewDetails)="openProjectModal($event)"
+            />
+          }
+        </div>
+
+        <!-- Bottom CTA -->
+        <div class="mt-8 sm:mt-16 lg:mt-20 text-center">
+          <div class="inline-flex flex-col sm:flex-row items-center gap-2 sm:gap-4 px-4 sm:px-6 py-3 sm:py-4 bg-gradient-to-r from-white/5 to-white/10 border border-white/20 rounded-xl sm:rounded-2xl backdrop-blur-md">
+            <div class="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-tech-blue to-purple-500 rounded-full flex items-center justify-center animate-pulse">
+              <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </div>
+            <div class="text-center sm:text-left">
+              <p class="text-xs sm:text-base text-white font-bold mb-0.5 sm:mb-1">
+                Chaque projet = Une expertise acquise
+              </p>
+              <p class="text-[10px] sm:text-sm text-gray-400 font-mono">
+                De l'UML au cloud • Formation autodidacte continue
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project Detail Modal -->
+     <app-project-detail-modal
+  *ngIf="selectedProject()"
+  [project]="selectedProject()!"
+  (close)="closeProjectModal()"
+/>
+
+    </section>

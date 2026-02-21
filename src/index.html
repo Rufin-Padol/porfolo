@@ -2,10 +2,125 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>FirtProject</title>
+  <title>Rufin - Architecte Full-Stack | Formateur Tech</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Développeur Full-Stack Java Spring Boot & Angular. Architecte de solutions métiers. Formateur certifié. 8+ projets déployés.">
+  <meta name="keywords" content="Développeur Full-Stack, Java, Spring Boot, Angular, DevOps, Docker, AWS, Architecte Logiciel">
+  <meta name="author" content="Rufin">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="Rufin - Architecte Full-Stack">
+  <meta property="og:description" content="De l'analyse UML à la production AWS. Je structure, je livre, je transmets.">
+  <meta property="og:type" content="website">
+  
+  <!-- Favicon -->
   <link rel="icon" type="image/x-icon" href="favicon.ico">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Fira+Code:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['Fira Code', 'monospace'],
+          },
+          colors: {
+            'tech-blue': '#00d4ff',
+            'tech-purple': '#a855f7',
+            'neon-green': '#00ff88',
+          },
+        }
+      }
+    }
+  </script>
+  
+  <!-- Custom Styles -->
+  <style>
+    @keyframes gradient {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+
+    @keyframes levitate {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    @keyframes scan {
+      0% { transform: translateY(-100%); }
+      100% { transform: translateY(100%); }
+    }
+
+    /* Smooth Scroll */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Scrollbar Styling */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #0a0a0a;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #00d4ff;
+      border-radius: 5px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00a8cc;
+    }
+
+    /* Selection Color */
+    ::selection {
+      background-color: #00d4ff;
+      color: #000;
+    }
+  </style>
 </head>
 <body>
   <app-root></app-root>

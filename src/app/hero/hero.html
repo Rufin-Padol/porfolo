@@ -1,0 +1,278 @@
+<section id="hero" class="relative pt-24 min-h-screen  flex items-center justify-center overflow-hidden  ">
+      
+      <!-- CODE EDITOR BACKGROUND - Large Screen -->
+      <div class="absolute inset-0 hidden lg:block">
+        <!-- Editor Header -->
+        <div class="absolute top-0 left-0 right-0 h-12   border-b border-gray-800 flex items-center px-4 gap-3 z-10">
+          <div class="flex gap-2">
+            <div class="w-3 h-3 rounded-full bg-red-500"></div>
+            <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+            <div class="w-3 h-3 rounded-full bg-green-500"></div>
+          </div>
+          <div class="flex gap-4 ml-4">
+            <div class="flex items-center gap-2 px-3 py-1  rounded-t text-xs text-gray-400 border-t-2 border-tech-blue">
+              <svg class="w-3 h-3 text-tech-blue" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z" />
+              </svg>
+              UserController.java
+            </div>
+            <div class="flex items-center gap-2 px-3 py-1   rounded-t text-xs text-gray-500">
+              <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633zM5.707 6.293a1 1 0 010 1.414L3.414 10l2.293 2.293a1 1 0 11-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0zm8.586 0a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 11-1.414-1.414L16.586 10l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+              </svg>
+              app.component.ts
+            </div>
+          </div>
+        </div>
+
+        <!-- Code Editor Content -->
+        <div class="absolute top-12 left-0 right-0 bottom-0   font-mono text-sm overflow-hidden">
+          <div class="p-6 space-y-1">
+            @for (line of codeEditor(); track $index) {
+              <div 
+                class="flex gap-4 opacity-0 animate-[fadeInLeft_0.3s_ease-out_forwards]"
+                [style.animation-delay]="$index * 0.05 + 's'"
+                [style.padding-left]="line.indent * 1.5 + 'rem'"
+              >
+                <span class="text-gray-600 select-none w-8 text-right">{{ $index + 1 }}</span>
+                <span [class]="getCodeColor(line.type)">{{ line.text }}</span>
+              </div>
+            }
+          </div>
+
+          <!-- Cursor Blink -->
+          <div 
+            class="absolute bg-tech-blue w-0.5 h-5 animate-pulse"
+            [style.top]="cursorPosition().top + 'px'"
+            [style.left]="cursorPosition().left + 'px'"
+          ></div>
+        </div>
+
+        <!-- Fake Scrollbar -->
+        <div class="absolute top-12 right-0 w-3 bottom-0   border-l border-gray-800">
+          <div class="w-full h-20 bg-gray-700 rounded-sm mt-4"></div>
+        </div>
+      </div>
+
+      <!-- TERMINAL BUILD OUTPUT - Bottom Right -->
+      <div class="absolute bottom-4 right-4 w-full max-w-md   border border-gray-800 rounded-lg overflow-hidden shadow-2xl shadow-tech-blue/20 hidden lg:block z-20">
+        <!-- Terminal Header -->
+        <div class="h-8 bg-[#2d2d2d] border-b border-gray-800 flex items-center px-3 gap-2">
+          <div class="flex gap-1.5">
+            <div class="w-2.5 h-2.5 rounded-full bg-red-500"></div>
+            <div class="w-2.5 h-2.5 rounded-full bg-yellow-500"></div>
+            <div class="w-2.5 h-2.5 rounded-full bg-green-500"></div>
+          </div>
+          <span class="text-xs text-gray-400 ml-2">Terminal - Build Output</span>
+        </div>
+
+        <!-- Terminal Content -->
+        <div class="p-4 font-mono text-xs space-y-1 max-h-64 overflow-hidden">
+          @for (step of buildSteps(); track $index) {
+            @if (step.visible) {
+              <div 
+                class="flex items-start gap-2 opacity-0 animate-[fadeInUp_0.3s_ease-out_forwards]"
+                [style.animation-delay]="step.delay + 's'"
+              >
+                @if (step.status === 'running') {
+                  <span class="text-yellow-400 animate-spin">⟳</span>
+                }
+                @if (step.status === 'success') {
+                  <span class="text-green-400">✓</span>
+                }
+                @if (step.status === 'info') {
+                  <span class="text-tech-blue">→</span>
+                }
+                <span [class]="getTerminalColor(step.status)">{{ step.text }}</span>
+              </div>
+            }
+          }
+
+          <!-- Success Message -->
+          @if (buildComplete()) {
+            <div class="mt-4 p-3 bg-green-500/10 border border-green-500/30 rounded animate-[fadeInUp_0.5s_ease-out]">
+              <div class="flex items-center gap-2 text-green-400 font-semibold">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                BUILD SUCCESS
+              </div>
+              <div class="text-gray-400 text-xs mt-1">Deployed to production ✨</div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- FLOATING CODE SNIPPETS -->
+      <div class="absolute inset-0 pointer-events-none overflow-hidden opacity-20">
+        @for (snippet of floatingSnippets(); track $index) {
+          <div 
+            class="absolute font-mono text-xs text-tech-blue whitespace-nowrap"
+            [style.left]="snippet.x + '%'"
+            [style.top]="snippet.y + '%'"
+            [style.animation]="'float ' + snippet.duration + 's ease-in-out infinite'"
+            [style.animation-delay]="snippet.delay + 's'"
+          >
+            {{ snippet.code }}
+          </div>
+        }
+      </div>
+
+      <!-- MAIN CONTENT - Center -->
+      <div class="relative z-30 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        
+        <!-- Glowing Container -->
+        <div class="relative">
+          <!-- Glow Effect Behind -->
+          <!-- <div class="absolute inset-0 bg-gradient-to-r from-tech-blue/20 via-purple-500/20 to-tech-blue/20 blur-3xl animate-pulse"></div> -->
+
+          <!-- Photo Profile with Tech Frame -->
+          <div class="mb-8 inline-block relative animate-[fadeInDown_1s_ease-out]">
+            <div class="relative w-40 h-40 mx-auto">
+              <!-- Rotating Ring -->
+              <div class="absolute inset-0 rounded-full border-2 border-tech-blue/30 animate-[spin_8s_linear_infinite]">
+                <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 bg-tech-blue rounded-full shadow-[0_0_10px_rgba(0,212,255,1)]"></div>
+                <div class="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 w-3 h-3 bg-purple-500 rounded-full shadow-[0_0_10px_rgba(168,85,247,1)]"></div>
+              </div>
+
+              <!-- Second Ring Counter-Rotate -->
+              <div class="absolute inset-2 rounded-full border border-purple-500/30 animate-[spin_6s_linear_infinite_reverse]">
+                <div class="absolute top-1/2 right-0 translate-x-1/2 -translate-y-1/2 w-2 h-2 bg-green-400 rounded-full shadow-[0_0_8px_rgba(0,255,136,1)]"></div>
+              </div>
+
+              <!-- Image -->
+              <img 
+                src="/profil.jpeg"
+                alt="Rufin"
+                class="relative w-full h-full rounded-full object-cover border-4 border-[#0a0a0a] shadow-[0_0_50px_rgba(0,212,255,0.5)] z-10"
+              />
+
+              <!-- Status Badge -->
+              <div class="absolute -bottom-2 left-1/2 -translate-x-1/2 px-3 py-1 bg-green-500 text-black text-xs font-bold rounded-full flex items-center gap-1 shadow-lg z-20">
+                <div class="w-2 h-2 bg-white rounded-full animate-pulse"></div>
+                AVAILABLE
+              </div>
+            </div>
+          </div>
+
+          <!-- Name with Glitch Effect -->
+          <h1 class="text-6xl sm:text-7xl lg:text-8xl font-black mb-6 animate-[fadeInUp_1s_ease-out_0.2s_both] relative">
+            <span class="relative inline-block">
+              <span class="bg-gradient-to-r from-white via-tech-blue to-purple-400 bg-clip-text text-transparent relative z-10">
+                Rufin
+              </span>
+              <!-- Glitch layers -->
+              <span class="absolute top-0 left-0 bg-gradient-to-r from-tech-blue to-purple-400 bg-clip-text text-transparent opacity-70 animate-[glitch_3s_infinite] -translate-x-0.5" aria-hidden="true">Rufin</span>
+              <span class="absolute top-0 left-0 bg-gradient-to-r from-purple-400 to-tech-blue bg-clip-text text-transparent opacity-70 animate-[glitch_2s_infinite_reverse] translate-x-0.5" aria-hidden="true">Rufin</span>
+            </span>
+          </h1>
+
+          <!-- Title with Tech Badge -->
+          <div class="mb-6 animate-[fadeInUp_1s_ease-out_0.4s_both]">
+            <div class="inline-flex items-center gap-3 px-6 py-3 bg-white/5 backdrop-blur-sm border border-white/10 rounded-full">
+              <div class="flex items-center gap-2">
+                <div class="w-2 h-2 bg-tech-blue rounded-full animate-pulse"></div>
+                <span class="text-lg text-white font-semibold">Architecte Full-Stack</span>
+              </div>
+              <div class="w-px h-6 bg-white/20"></div>
+              <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                </svg>
+                <span class="text-lg text-gray-300">Formateur Tech</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tagline avec effet de typing + code highlight -->
+          <div class="mb-12 animate-[fadeInUp_1s_ease-out_0.6s_both]">
+            <div class="max-w-4xl mx-auto bg-[#1e1e1e]/50 backdrop-blur border border-gray-800 rounded-lg p-6">
+              <div class="font-mono text-left">
+                <div class="flex items-center gap-2 mb-3">
+                  <div class="flex gap-1">
+                    <div class="w-2 h-2 rounded-full bg-red-500"></div>
+                    <div class="w-2 h-2 rounded-full bg-yellow-500"></div>
+                    <div class="w-2 h-2 rounded-full bg-green-500"></div>
+                  </div>
+                  <span class="text-xs text-gray-500">mission.ts</span>
+                </div>
+                <div class="text-sm space-y-1">
+                  <div class="text-purple-400">
+  <span class="text-gray-500">const</span> mission 
+  <span class="text-tech-blue">=</span> 
+  <span class="text-yellow-300">{{ '{' }}</span>
+</div>
+                  <div class="pl-4 text-gray-300">
+                    analyse: <span class="text-green-300">"UML"</span><span class="text-gray-500">,</span>
+                  </div>
+                  <div class="pl-4 text-gray-300">
+                    build: <span class="text-green-300">"Spring Boot + Angular"</span><span class="text-gray-500">,</span>
+                  </div>
+                  <div class="pl-4 text-gray-300">
+                    deploy: <span class="text-green-300">"AWS Production"</span><span class="text-gray-500">,</span>
+                  </div>
+                  <div class="pl-4 text-gray-300">
+                    teach: <span class="text-green-300">"Transmission"</span>
+                  </div>
+                 <div class="text-yellow-300">
+  <span class="text-yellow-300">{{ '}' }}</span><span class="text-gray-500">;</span>
+</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Metrics Cards - Style Terminal -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-12 max-w-4xl mx-auto animate-[fadeInUp_1s_ease-out_0.8s_both]">
+            @for (metric of metrics(); track metric.label) {
+              <div class="group relative bg-[#1e1e1e]/80 backdrop-blur border border-gray-800 rounded-lg p-6 hover:border-tech-blue/50 transition-all duration-300 overflow-hidden">
+                <!-- Scan Line Effect -->
+                <div class="absolute inset-0 bg-gradient-to-b from-transparent via-tech-blue/5 to-transparent translate-y-full group-hover:translate-y-[-100%] transition-transform duration-1000"></div>
+                
+                <div class="relative z-10">
+                  <div class="text-xs font-mono text-gray-500 mb-2">{{ metric.prefix }}</div>
+                  <div class="text-5xl font-black font-mono text-tech-blue mb-2 group-hover:scale-110 transition-transform duration-300 tabular-nums">
+                    {{ metric.value }}
+                  </div>
+                  <div class="text-sm text-gray-400">{{ metric.label }}</div>
+                </div>
+
+                <!-- Corner Accent -->
+                <div class="absolute top-0 right-0 w-12 h-12 border-t-2 border-r-2 border-tech-blue/30 rounded-tr-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              </div>
+            }
+          </div>
+
+          <!-- CTA Buttons - Styled comme des commandes -->
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4 animate-[fadeInUp_1s_ease-out_1s_both]">
+            <a 
+              href="#projects"
+              class="group relative px-8 py-4 bg-gradient-to-r from-tech-blue to-tech-blue/80 text-black font-bold rounded-lg overflow-hidden hover:shadow-[0_0_40px_rgba(0,212,255,0.8)] transition-all duration-300 hover:scale-105 font-mono"
+            >
+              <span class="relative z-10 flex items-center gap-2">
+                <span class="text-xs opacity-70">$</span>
+                view --projects --deployed
+                <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </span>
+              <div class="absolute inset-0 bg-gradient-to-r from-white/0 via-white/30 to-white/0 -translate-x-full group-hover:translate-x-full transition-transform duration-700"></div>
+            </a>
+
+            <a 
+              href="#stack"
+              class="px-8 py-4 bg-[#1e1e1e] border-2 border-tech-blue/50 text-tech-blue font-bold rounded-lg hover:bg-tech-blue/10 hover:border-tech-blue hover:shadow-[0_0_20px_rgba(0,212,255,0.4)] transition-all duration-300 hover:scale-105 font-mono"
+            >
+              <span class="flex items-center gap-2">
+                <span class="text-xs opacity-70">$</span>
+                show --stack --process
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll Indicator - Modern -->
+      
+     
+    </section>

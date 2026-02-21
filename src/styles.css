@@ -1,1 +1,233 @@
-/* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
+
+/* Ajoutez ces animations dans src/styles.css */
+
+/* Glitch Effect */
+@keyframes glitch {
+  0%, 100% {
+    transform: translate(0);
+    filter: hue-rotate(0deg);
+  }
+  20% {
+    transform: translate(-3px, 3px);
+    filter: hue-rotate(90deg);
+  }
+  40% {
+    transform: translate(-3px, -3px);
+    filter: hue-rotate(180deg);
+  }
+  60% {
+    transform: translate(3px, 3px);
+    filter: hue-rotate(270deg);
+  }
+  80% {
+    transform: translate(3px, -3px);
+    filter: hue-rotate(360deg);
+  }
+}
+
+/* Fade In Left (for code lines) */
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 0.7;
+    transform: translateX(0);
+  }
+}
+
+/* Scan Line Effect */
+@keyframes scanLine {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+/* Terminal Cursor Blink */
+@keyframes terminalBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+/* Code Typing Effect */
+@keyframes codeTyping {
+  from {
+    width: 0;
+    opacity: 0;
+  }
+  to {
+    width: 100%;
+    opacity: 1;
+  }
+}
+
+/* Hologram Flicker */
+@keyframes hologramFlicker {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+  75% {
+    opacity: 0.95;
+  }
+}
+
+/* Matrix Rain */
+@keyframes matrixRain {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+
+/* Neon Pulse */
+@keyframes neonPulse {
+  0%, 100% {
+    text-shadow: 
+      0 0 10px rgba(0, 212, 255, 0.8),
+      0 0 20px rgba(0, 212, 255, 0.6),
+      0 0 30px rgba(0, 212, 255, 0.4);
+  }
+  50% {
+    text-shadow: 
+      0 0 20px rgba(0, 212, 255, 1),
+      0 0 30px rgba(0, 212, 255, 0.8),
+      0 0 40px rgba(0, 212, 255, 0.6),
+      0 0 50px rgba(0, 212, 255, 0.4);
+  }
+}
+
+/* Digital Noise */
+@keyframes digitalNoise {
+  0%, 100% {
+    background-position: 0% 0%;
+  }
+  10% {
+    background-position: 20% 10%;
+  }
+  20% {
+    background-position: 40% 30%;
+  }
+  30% {
+    background-position: 60% 50%;
+  }
+  40% {
+    background-position: 80% 70%;
+  }
+  50% {
+    background-position: 100% 90%;
+  }
+  60% {
+    background-position: 80% 70%;
+  }
+  70% {
+    background-position: 60% 50%;
+  }
+  80% {
+    background-position: 40% 30%;
+  }
+  90% {
+    background-position: 20% 10%;
+  }
+}
+
+/* Circuit Board Animation */
+@keyframes circuitFlow {
+  0% {
+    stroke-dashoffset: 1000;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Data Stream */
+@keyframes dataStream {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Utility Classes */
+.glitch-text {
+  position: relative;
+  animation: glitch 3s infinite;
+}
+
+.terminal-cursor {
+  display: inline-block;
+  width: 10px;
+  height: 20px;
+  background: #00d4ff;
+  animation: terminalBlink 1s step-end infinite;
+}
+
+.scan-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(to right, transparent, #00d4ff, transparent);
+  animation: scanLine 4s linear infinite;
+  pointer-events: none;
+}
+
+.hologram {
+  animation: hologramFlicker 0.5s infinite;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 212, 255, 0.1) 0%,
+    transparent 50%,
+    rgba(0, 212, 255, 0.1) 100%
+  );
+  background-size: 100% 200%;
+  animation: dataStream 3s linear infinite;
+}
+
+/* Text Effects */
+.neon-text {
+  animation: neonPulse 2s ease-in-out infinite;
+}
+
+/* Chrome/Edge scrollbar for terminal */
+.terminal-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.terminal-scroll::-webkit-scrollbar-track {
+  background: #1e1e1e;
+}
+
+.terminal-scroll::-webkit-scrollbar-thumb {
+  background: #00d4ff;
+  border-radius: 4px;
+}
+
+.terminal-scroll::-webkit-scrollbar-thumb:hover {
+  background: #00a8cc;
+}

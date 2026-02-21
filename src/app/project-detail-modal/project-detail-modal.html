@@ -1,0 +1,314 @@
+ @if (project) {
+      <div 
+        class="fixed inset-0 z-[9999] flex items-center justify-center p-2 sm:p-4 bg-black/90 backdrop-blur-md animate-[fadeIn_0.3s_ease-out] overflow-y-auto"
+        (click)="onClose()"
+      >
+        <div 
+          class="relative w-full max-w-6xl my-4 bg-gradient-to-br from-[#0f0f1e] to-[#1a1a2e] border-2 border-tech-blue/30 rounded-2xl sm:rounded-3xl overflow-hidden shadow-[0_0_100px_rgba(0,212,255,0.5)] animate-[scaleIn_0.4s_ease-out]"
+          (click)="$event.stopPropagation()"
+        >
+          <!-- Close Button - Always on top -->
+          <button
+            (click)="onClose()"
+            class="fixed top-2 right-2 sm:absolute sm:top-4 sm:right-4 z-[10000] w-9 h-9 sm:w-12 sm:h-12 bg-red-500/20 border-2 border-red-500 rounded-full flex items-center justify-center hover:bg-red-500 hover:rotate-90 transition-all duration-300 group shadow-lg"
+          >
+            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-red-500 group-hover:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+
+          <!-- Scrollable Content -->
+          <div class="overflow-y-auto max-h-[calc(100vh-2rem)] custom-scrollbar">
+            
+            <!-- Media Gallery Section -->
+            <div class="relative h-48 sm:h-64 lg:h-96 overflow-hidden bg-black">
+              @if (project.media && project.media.length > 0) {
+                <!-- Current Media -->
+                <div class="relative w-full h-full">
+                  @if (currentMedia().type === 'image') {
+                    <img 
+                      [src]="currentMedia().url"
+                      [alt]="currentMedia().caption || project.name"
+                      class="w-full h-full object-contain bg-black"
+                    />
+                  } @else {
+                    <video 
+                      [src]="currentMedia().url"
+                      class="w-full h-full object-contain bg-black"
+                      controls
+                      autoplay
+                      loop
+                      muted
+                      playsinline
+                    ></video>
+                  }
+
+                  <!-- Caption -->
+                  @if (currentMedia().caption) {
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 to-transparent p-3 sm:p-4">
+                      <p class="text-xs sm:text-sm text-white">{{ currentMedia().caption }}</p>
+                    </div>
+                  }
+
+                  <!-- Navigation Arrows -->
+                  @if (project.media!.length > 1) {
+                    <div class="absolute inset-0 flex items-center justify-between px-2 sm:px-4 pointer-events-none">
+                      <button
+                        (click)="previousMedia(); $event.stopPropagation()"
+                        class="pointer-events-auto w-8 h-8 sm:w-12 sm:h-12 bg-black/70 backdrop-blur-sm border border-white/30 rounded-full flex items-center justify-center hover:bg-tech-blue hover:border-tech-blue transition-all duration-300 hover:scale-110"
+                      >
+                        <svg class="w-4 h-4 sm:w-6 sm:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                        </svg>
+                      </button>
+                      <button
+                        (click)="nextMedia(); $event.stopPropagation()"
+                        class="pointer-events-auto w-8 h-8 sm:w-12 sm:h-12 bg-black/70 backdrop-blur-sm border border-white/30 rounded-full flex items-center justify-center hover:bg-tech-blue hover:border-tech-blue transition-all duration-300 hover:scale-110"
+                      >
+                        <svg class="w-4 h-4 sm:w-6 sm:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                        </svg>
+                      </button>
+                    </div>
+
+                    <!-- Media Indicators -->
+                    <div class="absolute bottom-2 sm:bottom-4 left-1/2 -translate-x-1/2 flex gap-1.5 sm:gap-2 bg-black/50 backdrop-blur-sm rounded-full px-2 sm:px-3 py-1.5 sm:py-2">
+                      @for (media of project.media; track media.url; let i = $index) {
+                        <button
+                          (click)="setMediaIndex(i); $event.stopPropagation()"
+                          [class]="'h-1.5 sm:h-2 rounded-full transition-all duration-300 ' + (currentMediaIndex() === i ? 'bg-tech-blue w-6 sm:w-8' : 'bg-white/50 w-1.5 sm:w-2')"
+                        ></button>
+                      }
+                    </div>
+
+                    <!-- Media Type Icons -->
+                    <div class="absolute top-2 sm:top-4 left-2 sm:left-4 flex gap-2">
+                      @for (media of project.media; track media.url; let i = $index) {
+                        <button
+                          (click)="setMediaIndex(i); $event.stopPropagation()"
+                          [class]="'w-8 h-8 sm:w-10 sm:h-10 rounded-lg flex items-center justify-center transition-all duration-300 ' + (currentMediaIndex() === i ? 'bg-tech-blue border-2 border-tech-blue scale-110' : 'bg-black/50 border border-white/30 hover:border-tech-blue')"
+                        >
+                          <span class="text-base sm:text-lg">{{ media.type === 'video' ? '🎬' : '🖼️' }}</span>
+                        </button>
+                      }
+                    </div>
+                  }
+                </div>
+              } @else {
+                <!-- Default Cover Image -->
+                <img 
+                  [src]="project.coverImage"
+                  [alt]="project.name"
+                  class="w-full h-full object-cover"
+                />
+              }
+
+              <!-- Featured Badge -->
+              @if (project.featured) {
+                <div class="absolute top-2 sm:top-6 right-14 sm:right-20 px-2 sm:px-4 py-1 sm:py-2 bg-gradient-to-r from-yellow-400 to-orange-500 text-black text-[10px] sm:text-sm font-bold rounded-full shadow-lg">
+                  ⭐ PHARE
+                </div>
+              }
+            </div>
+
+            <!-- Content Section -->
+            <div class="p-3 sm:p-6 lg:p-8 space-y-4 sm:space-y-6">
+              
+              <!-- Header -->
+              <div>
+                <h2 class="text-2xl sm:text-4xl lg:text-5xl font-bold text-white mb-2 sm:mb-3 bg-gradient-to-r from-white via-tech-blue to-purple-400 bg-clip-text text-transparent leading-tight">
+                  {{ project.name }}
+                </h2>
+                <p class="text-sm sm:text-lg lg:text-xl text-gray-400 leading-relaxed mb-3 sm:mb-4">
+                  {{ project.tagline }}
+                </p>
+                
+                <!-- Meta Info -->
+                <div class="flex flex-wrap gap-2 text-[10px] sm:text-sm font-mono">
+                  <span class="px-2 sm:px-3 py-1 sm:py-1.5 bg-green-400/10 border border-green-400/30 rounded-lg text-green-400">
+                    📅 {{ project.year }}
+                  </span>
+                  <span class="px-2 sm:px-3 py-1 sm:py-1.5 bg-purple-400/10 border border-purple-400/30 rounded-lg text-purple-400">
+                    ⏱️ {{ project.duration }}
+                  </span>
+                  <span class="px-2 sm:px-3 py-1 sm:py-1.5 bg-tech-blue/10 border border-tech-blue/30 rounded-lg text-tech-blue">
+                    🏷️ {{ getTypeLabel() }}
+                  </span>
+                  <span [class]="getStatusBadgeClass()">
+                    {{ getStatusIcon() }} {{ getStatusLabelFull() }}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Description Sections -->
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-4 lg:gap-6">
+                <!-- Mission -->
+                <div class="bg-gradient-to-br from-tech-blue/10 to-purple-500/5 border border-tech-blue/30 rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-6 hover:scale-[1.02] transition-transform duration-300">
+                  <div class="flex items-center gap-2 sm:gap-3 mb-2 sm:mb-3">
+                    <div class="w-8 h-8 sm:w-10 sm:h-10 bg-tech-blue/20 border border-tech-blue rounded-lg flex items-center justify-center">
+                      <span class="text-base sm:text-xl">🎯</span>
+                    </div>
+                    <h3 class="text-sm sm:text-lg font-bold text-tech-blue">LA MISSION</h3>
+                  </div>
+                  <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">{{ project.description.pitch }}</p>
+                </div>
+
+                <!-- Challenge -->
+                <div class="bg-gradient-to-br from-orange-400/10 to-red-500/5 border border-orange-400/30 rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-6 hover:scale-[1.02] transition-transform duration-300">
+                  <div class="flex items-center gap-2 sm:gap-3 mb-2 sm:mb-3">
+                    <div class="w-8 h-8 sm:w-10 sm:h-10 bg-orange-400/20 border border-orange-400 rounded-lg flex items-center justify-center">
+                      <span class="text-base sm:text-xl">⚠️</span>
+                    </div>
+                    <h3 class="text-sm sm:text-lg font-bold text-orange-400">LE DÉFI</h3>
+                  </div>
+                  <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">{{ project.description.challenge }}</p>
+                </div>
+
+                <!-- Solution -->
+                <div class="bg-gradient-to-br from-green-400/10 to-emerald-500/5 border border-green-400/30 rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-6 hover:scale-[1.02] transition-transform duration-300">
+                  <div class="flex items-center gap-2 sm:gap-3 mb-2 sm:mb-3">
+                    <div class="w-8 h-8 sm:w-10 sm:h-10 bg-green-400/20 border border-green-400 rounded-lg flex items-center justify-center">
+                      <span class="text-base sm:text-xl">💡</span>
+                    </div>
+                    <h3 class="text-sm sm:text-lg font-bold text-green-400">LA SOLUTION</h3>
+                  </div>
+                  <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">{{ project.description.solution }}</p>
+                </div>
+
+                <!-- Impact -->
+                <div class="bg-gradient-to-br from-purple-400/10 to-pink-500/5 border border-purple-400/30 rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-6 hover:scale-[1.02] transition-transform duration-300">
+                  <div class="flex items-center gap-2 sm:gap-3 mb-2 sm:mb-3">
+                    <div class="w-8 h-8 sm:w-10 sm:h-10 bg-purple-400/20 border border-purple-400 rounded-lg flex items-center justify-center">
+                      <span class="text-base sm:text-xl">🚀</span>
+                    </div>
+                    <h3 class="text-sm sm:text-lg font-bold text-purple-400">L'IMPACT</h3>
+                  </div>
+                  <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">{{ project.description.impact }}</p>
+                </div>
+              </div>
+
+              <!-- Tech Stack -->
+              <div>
+                <h3 class="text-base sm:text-xl font-bold text-white mb-3 sm:mb-4 flex items-center gap-2">
+                  <span class="text-xl sm:text-2xl">🛠️</span>
+                  STACK TECHNIQUE
+                </h3>
+                <div class="flex flex-wrap gap-1.5 sm:gap-2 lg:gap-3">
+                  @for (tech of project.stack; track tech) {
+                    <span class="px-2 sm:px-4 py-1 sm:py-2 bg-gradient-to-r from-tech-blue/20 to-purple-500/20 border border-tech-blue/40 rounded-lg sm:rounded-xl text-tech-blue text-[10px] sm:text-sm font-mono hover:scale-110 hover:shadow-[0_0_20px_rgba(0,212,255,0.5)] transition-all duration-300">
+                      {{ tech }}
+                    </span>
+                  }
+                </div>
+              </div>
+
+              <!-- Metrics -->
+              <div>
+                <h3 class="text-base sm:text-xl font-bold text-white mb-3 sm:mb-4 flex items-center gap-2">
+                  <span class="text-xl sm:text-2xl">📊</span>
+                  MÉTRIQUES
+                </h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-3 lg:gap-4">
+                  @for (metric of getMetricsArray(); track metric.key) {
+                    <div class="bg-gradient-to-br from-white/10 to-white/5 rounded-lg sm:rounded-xl p-2 sm:p-4 border border-white/20 hover:border-tech-blue/50 hover:scale-105 transition-all duration-300">
+                      <div class="text-[9px] sm:text-xs text-gray-500 mb-0.5 sm:mb-1 uppercase tracking-wider truncate">{{ metric.key }}</div>
+                      <div class="text-sm sm:text-xl lg:text-2xl font-bold text-tech-blue font-mono">{{ metric.value }}</div>
+                    </div>
+                  }
+                </div>
+              </div>
+
+              <!-- Features -->
+              <div>
+                <h3 class="text-base sm:text-xl font-bold text-white mb-3 sm:mb-4 flex items-center gap-2">
+                  <span class="text-xl sm:text-2xl">✨</span>
+                  FONCTIONNALITÉS
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3">
+                  @for (feature of project.features; track feature) {
+                    <div class="flex items-start gap-2 sm:gap-3 p-2 sm:p-4 bg-white/5 border border-white/10 rounded-lg sm:rounded-xl hover:border-green-400/50 hover:bg-white/10 transition-all duration-300">
+                      <div class="w-5 h-5 sm:w-6 sm:h-6 bg-green-400/20 border border-green-400 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <span class="text-green-400 text-xs sm:text-sm">✓</span>
+                      </div>
+                      <span class="text-[10px] sm:text-sm text-gray-300">{{ feature }}</span>
+                    </div>
+                  }
+                </div>
+              </div>
+
+              <!-- Technical Highlights -->
+              <div>
+                <h3 class="text-base sm:text-xl font-bold text-white mb-3 sm:mb-4 flex items-center gap-2">
+                  <span class="text-xl sm:text-2xl">⚡</span>
+                  PROUESSES TECHNIQUES
+                </h3>
+                <div class="space-y-2 sm:space-y-3">
+                  @for (highlight of project.technicalHighlights; track highlight) {
+                    <div class="flex items-start gap-2 sm:gap-3 p-2 sm:p-4 bg-gradient-to-r from-tech-blue/10 to-purple-500/10 border border-tech-blue/30 rounded-lg sm:rounded-xl hover:scale-[1.02] transition-all duration-300">
+                      <div class="w-5 h-5 sm:w-6 sm:h-6 bg-tech-blue/20 border border-tech-blue rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <span class="text-tech-blue text-xs sm:text-sm font-bold">▸</span>
+                      </div>
+                      <span class="text-[10px] sm:text-sm text-gray-300">{{ highlight }}</span>
+                    </div>
+                  }
+                </div>
+              </div>
+
+              <!-- Testimonial -->
+              @if (project.testimonial) {
+                <div class="bg-gradient-to-br from-yellow-400/10 via-orange-500/10 to-red-500/10 border-2 border-yellow-400/30 rounded-xl sm:rounded-2xl p-4 sm:p-6 lg:p-8 hover:scale-[1.02] transition-transform duration-300">
+                  <div class="flex flex-col sm:flex-row items-start gap-3 sm:gap-4">
+                    <div class="text-yellow-400 text-3xl sm:text-5xl leading-none">"</div>
+                    <div class="flex-1">
+                      <p class="text-xs sm:text-base lg:text-lg text-gray-300 italic mb-3 sm:mb-4 leading-relaxed">
+                        {{ project.testimonial.quote }}
+                      </p>
+                      <div class="flex items-center gap-3 sm:gap-4">
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full flex items-center justify-center text-white font-bold text-base sm:text-xl">
+                          {{ project.testimonial.author.charAt(0) }}
+                        </div>
+                        <div>
+                          <div class="text-xs sm:text-base font-bold text-white">{{ project.testimonial.author }}</div>
+                          <div class="text-[10px] sm:text-sm text-gray-400">{{ project.testimonial.role }}</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              }
+
+              <!-- Action Buttons -->
+              <div class="flex flex-col sm:flex-row gap-2 sm:gap-4 pt-4 sm:pt-6 border-t border-white/10">
+                @if (project.link) {
+                  <a
+                    [href]="project.link"
+                    target="_blank"
+                    class="flex-1 px-4 sm:px-6 py-3 sm:py-4 bg-gradient-to-r from-tech-blue to-purple-500 text-white text-center font-bold rounded-lg sm:rounded-xl hover:shadow-[0_0_40px_rgba(0,212,255,0.8)] transition-all duration-300 text-xs sm:text-base"
+                  >
+                    🌐 Visiter le site
+                  </a>
+                }
+                
+                @if (project.github) {
+                  <a
+                    [href]="project.github"
+                    target="_blank"
+                    class="flex-1 px-4 sm:px-6 py-3 sm:py-4 bg-white/10 border-2 border-white/20 text-white text-center font-bold rounded-lg sm:rounded-xl hover:bg-white/20 hover:border-tech-blue/50 transition-all duration-300 text-xs sm:text-base"
+                  >
+                    💻 GitHub
+                  </a>
+                }
+                
+                <button
+                  (click)="onClose()"
+                  class="px-4 sm:px-6 py-3 sm:py-4 bg-white/5 border border-white/20 text-gray-400 text-center font-bold rounded-lg sm:rounded-xl hover:text-white hover:border-white/40 transition-all duration-300 text-xs sm:text-base"
+                >
+                  Fermer
+                </button>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    }
