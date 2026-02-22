@@ -11,7 +11,7 @@ import { ParticlesBg } from "./particles-bg/particles-bg";
  
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Hero, Projects, Journey, Contact, Stack, Navigation, ParticlesBg],
+  imports: [RouterOutlet, Navigation, ParticlesBg],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

@@ -20,8 +20,8 @@ export class Navigation {
   navLinks = signal<NavLink[]>([
     { label: 'Accueil', href: '#hero', active: true },
     { label: 'Stack', href: '#stack', active: false },
-    { label: 'Projets', href: '#projects', active: false },
-    { label: 'Parcours', href: '#journey', active: false },
+    { label: 'Projets', href: '/projects', active: false },
+    { label: 'Parcours', href: '/parcours', active: false },
   ]);
 
   @HostListener('window:scroll')
