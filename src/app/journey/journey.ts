@@ -69,9 +69,9 @@ export class Journey implements AfterViewInit, OnDestroy {
     {
       id: 1,
       period: '2022 · 2023',
-      icon: '🎓',
+      icon: '▦',
       type: 'Diplôme',
-      typeIcon: '🏅',
+      typeIcon: '▣',
       typeBadge: 'text-amber-400 bg-amber-500/10 border border-amber-500/20',
       title: 'BAC C — Mention Bien',
       org: 'Lycée · Douala, Cameroun',
@@ -99,9 +99,9 @@ export class Journey implements AfterViewInit, OnDestroy {
     {
       id: 2,
       period: '2023 · 2024',
-      icon: '🚀',
+      icon: '▢',
       type: 'Formation Intensive',
-      typeIcon: '⚡',
+      typeIcon: '◈',
       typeBadge: 'text-cyan-400 bg-cyan-500/10 border border-cyan-500/20',
       title: '1ère Année Génie Logiciel + 3 Formations Pro',
       org: 'IUC · GetSmarter · AKBusiness',
@@ -119,7 +119,7 @@ export class Journey implements AfterViewInit, OnDestroy {
         '3 formations simultanées — discipline et gestion du temps extrêmes',
       ],
       highlight: {
-        icon: '🌙',
+        icon: '◷',
         title: 'Night Coding · GetSmarter — 24h Non-Stop',
         desc: '24 heures de code intensif sans interruption. Répartition en équipes compétitives, réalisation de projets complets sous contrainte de temps. Premier défi professionnel réel — mental de compétiteur forgé ici.',
       },
@@ -135,7 +135,7 @@ export class Journey implements AfterViewInit, OnDestroy {
     {
       id: 3,
       period: '2024 · 2025',
-      icon: '🏆',
+      icon: '◉',
       type: 'Diplôme + Projet Majeur',
       typeIcon: '💎',
       typeBadge: 'text-violet-400 bg-violet-500/10 border border-violet-500/20',
@@ -157,7 +157,7 @@ export class Journey implements AfterViewInit, OnDestroy {
         'Stack : Spring Boot · Angular · MySQL · Docker · Git · Adobe XD',
       ],
       highlight: {
-        icon: '🏥',
+        icon: '⚕',
         title: 'SANI — Système de Gestion Hospitalière · 7 Modules',
         desc: 'Application complète de gestion hospitalière optimisée : gestion des patients, consultations, pharmacie, facturation, ressources humaines, planning et statistiques. Architecture microservices, Spring Boot backend, Angular frontend. Mention Excellent à la soutenance.',
       },
@@ -175,7 +175,7 @@ export class Journey implements AfterViewInit, OnDestroy {
       period: '2025 · Aujourd\'hui',
       icon: '⚡',
       type: 'Dev + Formateur',
-      typeIcon: '🔥',
+      typeIcon: '▧',
       typeBadge: 'text-emerald-400 bg-emerald-500/10 border border-emerald-500/20',
       title: 'Développeur & Formateur — Mbemnova',
       org: 'Mbemnova · Douala',
@@ -194,7 +194,7 @@ export class Journey implements AfterViewInit, OnDestroy {
         'Rôle dual : Architecte + Formateur — vision et transmission',
       ],
       highlight: {
-        icon: '🎯',
+        icon: '▧',
         title: 'Campus Connect & Tontine Manager — En cours de développement',
         desc: 'Campus Connect : plateforme digitale de gestion universitaire complète. Tontine Manager : application de gestion de tontines africaines avec paiement mobile intégré. Deux projets phares en cours de livraison.',
       },
