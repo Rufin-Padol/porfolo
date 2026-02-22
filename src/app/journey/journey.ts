@@ -51,9 +51,9 @@ interface Particle {
 }
 
 @Component({
-  selector: 'app-Journey',
+  selector: 'app-journey',
   imports: [],
-  templateUrl: './Journey.html',
+  templateUrl: './journey.html',
 })
 export class Journey implements AfterViewInit, OnDestroy {
 @ViewChild('radarCanvas') canvasRef!: ElementRef<HTMLCanvasElement>;
