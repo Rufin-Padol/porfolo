@@ -27,6 +27,12 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./journey/journey').then(m => m.Journey),
   },
+
+     {
+    path: 'contact',
+    loadComponent: () =>
+      import('./contact/contact').then(m => m.Contact),
+  },
   {
     path: '**',
     redirectTo: '',

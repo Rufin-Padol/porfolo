@@ -48,7 +48,7 @@
           [class]="activeFilter() === cat.id
             ? 'bg-cyan-400 text-slate-950 border-cyan-400 shadow-[0_0_20px_rgba(0,212,255,0.5)] scale-105'
             : 'border-slate-800 text-slate-500 bg-slate-900/40 hover:border-slate-600 hover:text-slate-300'">
-          <span>{{ cat.icon }}</span>
+          <span><i [ngClass]="[cat.icon, 'w-4 h-4']"></i></span>
           <span>{{ cat.label }}</span>
           <span class="px-1.5 py-0.5 rounded text-[0.6rem]"
                 [class]="activeFilter() === cat.id ? 'bg-slate-950/30' : 'bg-slate-800 text-slate-600'">

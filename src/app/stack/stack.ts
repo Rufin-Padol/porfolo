@@ -1,3 +1,4 @@
+import { CommonModule } from '@angular/common';
 import {
   Component,
   signal,
@@ -39,7 +40,7 @@ interface Particle {
 
 @Component({
   selector: 'app-stack',
-  imports: [],
+  imports: [CommonModule],
   templateUrl: './stack.html',
 })
 export class Stack implements AfterViewInit, OnDestroy {
@@ -411,24 +412,54 @@ export class Stack implements AfterViewInit, OnDestroy {
   // ─────────────────────────────────────────────
   // COMPUTED
   // ─────────────────────────────────────────────
+  // categories = computed<Category[]>(() => {
+  //   const all = this.allStack();
+  //   const map: Record<string, {label:string; icon:string; count:number}> = {
+  //     all:       { label: 'Tout',        icon: '⚡', count: all.length },
+  //     backend:   { label: 'Backend',     icon: '🌱', count: all.filter(t=>t.category==='backend').length },
+  //     frontend:  { label: 'Frontend',    icon: '🎨', count: all.filter(t=>t.category==='frontend').length },
+  //     database:  { label: 'Databases',   icon: '🗄️', count: all.filter(t=>t.category==='database').length },
+  //     devops:    { label: 'Cloud/DevOps',icon: '☁️', count: all.filter(t=>t.category==='devops').length },
+  //     cicd:      { label: 'CI/CD',       icon: '🔄', count: all.filter(t=>t.category==='cicd').length },
+  //     messaging: { label: 'Messaging',   icon: '🔀', count: all.filter(t=>t.category==='messaging').length },
+  //     security:  { label: 'Sécurité',    icon: '🔐', count: all.filter(t=>t.category==='security').length },
+  //     archi:     { label: 'Architecture',icon: '📐', count: all.filter(t=>t.category==='archi').length },
+  //     monitoring:{ label: 'Monitoring',  icon: '📊', count: all.filter(t=>t.category==='monitoring').length },
+  //     testing:   { label: 'Tests',       icon: '🧪', count: all.filter(t=>t.category==='testing').length },
+  //     tools:     { label: 'Outils',      icon: '🛠️', count: all.filter(t=>t.category==='tools').length },
+  //   };
+  //   return Object.entries(map).map(([id, v]) => ({ id, ...v }));
+  // });
+
   categories = computed<Category[]>(() => {
-    const all = this.allStack();
-    const map: Record<string, {label:string; icon:string; count:number}> = {
-      all:       { label: 'Tout',        icon: '⚡', count: all.length },
-      backend:   { label: 'Backend',     icon: '🌱', count: all.filter(t=>t.category==='backend').length },
-      frontend:  { label: 'Frontend',    icon: '🎨', count: all.filter(t=>t.category==='frontend').length },
-      database:  { label: 'Databases',   icon: '🗄️', count: all.filter(t=>t.category==='database').length },
-      devops:    { label: 'Cloud/DevOps',icon: '☁️', count: all.filter(t=>t.category==='devops').length },
-      cicd:      { label: 'CI/CD',       icon: '🔄', count: all.filter(t=>t.category==='cicd').length },
-      messaging: { label: 'Messaging',   icon: '🔀', count: all.filter(t=>t.category==='messaging').length },
-      security:  { label: 'Sécurité',    icon: '🔐', count: all.filter(t=>t.category==='security').length },
-      archi:     { label: 'Architecture',icon: '📐', count: all.filter(t=>t.category==='archi').length },
-      monitoring:{ label: 'Monitoring',  icon: '📊', count: all.filter(t=>t.category==='monitoring').length },
-      testing:   { label: 'Tests',       icon: '🧪', count: all.filter(t=>t.category==='testing').length },
-      tools:     { label: 'Outils',      icon: '🛠️', count: all.filter(t=>t.category==='tools').length },
-    };
-    return Object.entries(map).map(([id, v]) => ({ id, ...v }));
-  });
+  const all = this.allStack();
+  const map: Record<string, {label:string; icon:string; count:number}> = {
+    all:        { label: 'Tout',         icon: 'lucide-layers',        count: all.length },
+
+    backend:    { label: 'Backend',      icon: 'lucide-server',        count: all.filter(t=>t.category==='backend').length },
+
+    frontend:   { label: 'Frontend',     icon: 'lucide-layout',        count: all.filter(t=>t.category==='frontend').length },
+
+    database:   { label: 'Databases',    icon: 'lucide-database',      count: all.filter(t=>t.category==='database').length },
+
+    devops:     { label: 'Cloud/DevOps', icon: 'lucide-cloud',         count: all.filter(t=>t.category==='devops').length },
+
+    cicd:       { label: 'CI/CD',        icon: 'lucide-refresh-cw',    count: all.filter(t=>t.category==='cicd').length },
+
+    messaging:  { label: 'Messaging',    icon: 'lucide-git-branch',    count: all.filter(t=>t.category==='messaging').length },
+
+    security:   { label: 'Sécurité',     icon: 'lucide-shield-check',  count: all.filter(t=>t.category==='security').length },
+
+    archi:      { label: 'Architecture', icon: 'lucide-network',      count: all.filter(t=>t.category==='archi').length },
+
+    monitoring: { label: 'Monitoring',   icon: 'lucide-activity',     count: all.filter(t=>t.category==='monitoring').length },
+
+    testing:    { label: 'Tests',        icon: 'lucide-flask-conical', count: all.filter(t=>t.category==='testing').length },
+
+    tools:      { label: 'Outils',       icon: 'lucide-wrench',        count: all.filter(t=>t.category==='tools').length },
+  };
+  return Object.entries(map).map(([id, v]) => ({ id, ...v }));
+});
 
   filteredStack = computed<Tech[]>(() => {
     const f = this.activeFilter();

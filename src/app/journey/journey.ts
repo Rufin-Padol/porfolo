@@ -217,13 +217,13 @@ export class Journey implements AfterViewInit, OnDestroy {
   ]);
 
   // ─── Summary stats ───────────────────────────────────────────────
-  summaryStats = signal<SummaryStat[]>([
-    { label: '⏱ Années de dev',      value: '3+',  color: 'text-cyan-400' },
-    { label: '🚀 Apps en production', value: '8+',  color: 'text-emerald-400' },
-    { label: '👥 Devs formés',        value: '20+', color: 'text-violet-400' },
-    { label: '🏆 Diplômes obtenus',   value: '2',   color: 'text-amber-400' },
-    { label: '🎓 Formations suivies', value: '5+',  color: 'text-pink-400' },
-  ]);
+summaryStats = signal<SummaryStat[]>([
+  { label: '⏱ Années de dev',        value: '3+',  color: 'text-cyan-400' },
+  { label: '▣ Apps en production',  value: '8+',  color: 'text-emerald-400' },
+  { label: '◎ Devs formés',          value: '20+', color: 'text-violet-400' },
+  { label: '★ Diplômes obtenus',     value: '2',   color: 'text-amber-400' },
+  { label: '▧ Formations suivies',   value: '5+',  color: 'text-pink-400' },
+]);
 
   // ─────────────────────────────────────────────
   // CANVAS — Radar style

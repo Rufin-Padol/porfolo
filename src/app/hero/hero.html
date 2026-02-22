@@ -57,7 +57,7 @@
           <span class="font-mono text-slate-300 text-base font-light tracking-wide">Architecte Full-Stack</span>
           <div class="h-px w-4 bg-slate-700"></div>
           <span class="font-mono text-xs text-cyan-400 px-3 py-1 border border-cyan-500/25 bg-cyan-500/8 rounded">Formateur Tech</span>
-          <span class="font-mono text-xs text-violet-400 px-3 py-1 border border-violet-500/25 bg-violet-500/8 rounded">UML Expert</span>
+          <span class="font-mono text-xs text-violet-400 px-3 py-1 border border-violet-500/25 bg-violet-500/8 rounded">Spring boot-Angular dev</span>
         </div>
 
         <!-- Description -->
@@ -72,16 +72,16 @@
         </p>
 
         <!-- CTAs -->
-        <div class="flex flex-wrap gap-3"
+        <div class="flex flex-wrap justify-center sm:justify-start gap-3"
              [style.opacity]="visible()[4] ? '1' : '0'"
              [style.transform]="visible()[4] ? 'translateY(0)' : 'translateY(16px)'"
              style="transition: opacity 0.5s 0.6s, transform 0.5s 0.6s;">
-          <a href="#projects" class="group relative inline-flex items-center gap-2.5 px-6 py-3.5 bg-cyan-400 text-slate-950 font-mono font-bold text-sm rounded-lg overflow-hidden hover:scale-105 hover:shadow-[0_0_40px_rgba(0,212,255,0.65)] transition-all duration-200">
+          <a routerLink="/projects" class="group relative inline-flex items-center gap-2.5 px-6 py-3.5 bg-cyan-400 text-slate-950 font-mono font-bold text-sm rounded-lg overflow-hidden hover:scale-105 hover:shadow-[0_0_40px_rgba(0,212,255,0.65)] transition-all duration-200">
             <span class="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700"></span>
             <span class="relative">$ view --projects</span>
             <svg class="relative w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
           </a>
-          <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3.5 border border-cyan-500/35 text-cyan-400 font-mono font-bold text-sm rounded-lg bg-cyan-500/5 hover:bg-cyan-500/10 hover:border-cyan-400 hover:shadow-[0_0_20px_rgba(0,212,255,0.25)] hover:scale-105 transition-all duration-200">
+          <a routerLink="/contact" class="inline-flex items-center gap-2 px-6 py-3.5 border border-cyan-500/35 text-cyan-400 font-mono font-bold text-sm rounded-lg bg-cyan-500/5 hover:bg-cyan-500/10 hover:border-cyan-400 hover:shadow-[0_0_20px_rgba(0,212,255,0.25)] hover:scale-105 transition-all duration-200">
             $ contact --me
           </a>
         </div>
@@ -115,7 +115,7 @@
         <!-- Float card: XP -->
         <div class="absolute -top-2 -left-6 sm:-left-12 bg-[#0b0f1c]/95 backdrop-blur-xl border border-violet-500/20 rounded-xl p-3.5" style="animation:float1 7s ease-in-out infinite;">
           <div class="font-mono text-[0.55rem] text-slate-500 uppercase tracking-widest mb-1">Experience</div>
-          <div class="font-mono text-3xl font-black text-white leading-none">5<span class="text-violet-400 text-xl">+</span></div>
+          <div class="font-mono text-3xl font-black text-white leading-none">2<span class="text-violet-400 text-xl">+</span></div>
           <div class="font-mono text-[0.55rem] text-slate-500 mt-0.5">Années dev</div>
         </div>
 
@@ -272,7 +272,7 @@
                  [style.transform]="visible()[7] ? 'translateY(0)' : 'translateY(16px)'"
                  [style.transition]="'opacity 0.4s ' + (1.05 + i * 0.07) + 's, transform 0.4s ' + (1.05 + i * 0.07) + 's, box-shadow 0.3s'">
               <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-400 rounded-xl" [class]="tech.glow"></div>
-              <span class="relative text-lg flex-shrink-0">{{ tech.icon }}</span>
+              <span class="relative text-lg flex-shrink-0"> <i [ngClass]="[tech.icon, 'text-3xl']"></i></span>
               <div class="relative min-w-0 flex-1">
                 <div class="font-mono text-[0.7rem] font-bold text-white truncate">{{ tech.name }}</div>
                 <div class="font-mono text-[0.55rem] text-slate-600 truncate mt-0.5">{{ tech.sub }}</div>

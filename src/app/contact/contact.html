@@ -1,146 +1,354 @@
- <section id="contact" class="relative min-h-screen py-20 overflow-hidden flex items-center justify-center">
-      
-      <!-- Isometric Grid Background -->
-      <div class="absolute inset-0 opacity-10">
-        <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse">
-              <path d="M 50 0 L 0 0 0 50" fill="none" stroke="rgba(0,212,255,0.3)" stroke-width="0.5"/>
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#grid)" />
-        </svg>
+<section class="relative min-h-screen bg-[#04060f] overflow-hidden flex items-center">
+
+  <!-- ══ CANVAS ══ -->
+  <canvas #contactCanvas class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- ══ AMBIENT ORBS ══ -->
+  <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+    <div class="absolute top-1/4 -left-20 w-[600px] h-[600px] rounded-full bg-cyan-500/10 blur-[120px]" style="animation:cOrb 8s ease-in-out infinite;"></div>
+    <div class="absolute bottom-1/4 -right-20 w-[500px] h-[500px] rounded-full bg-violet-600/12 blur-[100px]" style="animation:cOrb 10s ease-in-out infinite reverse;"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full bg-emerald-500/4 blur-[160px]" style="animation:cOrb 12s ease-in-out infinite 2s;"></div>
+  </div>
+
+  <!-- GRID -->
+  <div class="absolute inset-0 z-0 pointer-events-none opacity-[0.02]"
+       style="background-image:linear-gradient(rgba(0,212,255,1) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,1) 1px,transparent 1px);background-size:50px 50px;"></div>
+
+  <!-- SCAN LINE -->
+  <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+    <div class="absolute left-0 right-0 h-px bg-gradient-to-r from-transparent via-cyan-500/20 to-transparent" style="animation:scanC 6s linear infinite;"></div>
+  </div>
+
+  <!-- ══ CONTENT ══ -->
+  <div class="relative z-10 w-full max-w-[1200px] mx-auto px-5 sm:px-8 lg:px-12 py-28">
+
+    <!-- ════ HEADER ════ -->
+    <div class="text-center mb-16"
+         [style.opacity]="show() ? '1':'0'"
+         [style.transform]="show() ? 'translateY(0)':'translateY(24px)'"
+         style="transition:all 0.7s ease;">
+
+      <!-- Live indicator -->
+      <div class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border border-emerald-500/25 bg-emerald-500/5 mb-8">
+        <span class="relative flex h-2.5 w-2.5">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+        </span>
+        <span class="font-mono text-xs text-emerald-400 tracking-[0.18em] uppercase">Disponible maintenant · Réponse &lt; 24h</span>
       </div>
 
-      <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        
-        <!-- Section Title -->
-        <div class="mb-16">
-          <div class="inline-block mb-4">
-            <span class="px-4 py-2 bg-tech-blue/10 border border-tech-blue/30 rounded-full text-tech-blue text-sm font-mono">
-              CONTACT
-            </span>
+      <h2 class="font-black leading-[0.85] tracking-[-0.04em] mb-6"
+          style="font-family:'Syne',sans-serif;font-size:clamp(3rem,7vw,6.5rem);">
+        <span class="bg-gradient-to-br from-white via-cyan-100 to-violet-300 bg-clip-text text-transparent block">
+          Travaillons
+        </span>
+        <span class="bg-gradient-to-r from-cyan-400 via-violet-400 to-emerald-400 bg-clip-text text-transparent block"
+              style="animation:gradShift 4s ease-in-out infinite;">
+          Ensemble.
+        </span>
+      </h2>
+
+      <p class="font-mono text-slate-400 text-sm sm:text-base max-w-xl mx-auto leading-[2]">
+        Vous avez un projet, une idée, un défi technique ?<br>
+        <span class="text-white font-semibold">Je construis des choses qui fonctionnent.</span><br>
+        Parlons-en.
+      </p>
+    </div>
+
+    <!-- ════ MAIN GRID ════ -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+      <!-- ─── LEFT : CONTACT CARDS ─── -->
+      <div class="flex flex-col gap-5"
+           [style.opacity]="show() ? '1':'0'"
+           [style.transform]="show() ? 'translateX(0)':'translateX(-32px)'"
+           style="transition:all 0.7s 0.2s ease;">
+
+        <!-- WHO AM I reminder -->
+        <div class="bg-[#0b0f1c] border border-slate-800 rounded-2xl p-6 overflow-hidden relative">
+          <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-cyan-500 via-violet-500 to-emerald-400"></div>
+          <div class="font-mono text-[0.58rem] text-slate-600 uppercase tracking-widest mb-4">// Qui vous contactez</div>
+          <div class="flex items-center gap-4 mb-4">
+            <div class="relative w-16 h-16 flex-shrink-0">
+              <div class="absolute inset-0 rounded-full p-[2px]" style="background:conic-gradient(from 0deg,#00d4ff,#a855f7,#00ff88,#00d4ff);animation:spinRing 5s linear infinite;">
+                <div class="w-full h-full rounded-full bg-[#0b0f1c]"></div>
+              </div>
+              <img src="/profil.jpeg" alt="Rufin"
+                   class="absolute inset-[3px] rounded-full object-cover object-top z-10"/>
+            </div>
+            <div>
+              <div class="font-black text-xl text-white" style="font-family:'Syne',sans-serif;letter-spacing:-0.03em;">Rufin</div>
+              <div class="font-mono text-xs text-cyan-400">Architecte Full-Stack · Formateur</div>
+              <div class="font-mono text-[0.6rem] text-slate-600 mt-0.5">Douala, Cameroun 🇨🇲</div>
+            </div>
           </div>
-          <h2 class="text-4xl sm:text-5xl font-bold mb-4">
-            Ouvert aux défis techniques<br/>
-            <span class="text-tech-blue">qui transforment</span>
-          </h2>
+          <div class="grid grid-cols-3 gap-2">
+            @for (s of quickStats(); track s.label) {
+              <div class="text-center p-2.5 rounded-xl bg-slate-900/60 border border-slate-800/60">
+                <div class="font-mono font-black text-lg text-white tabular-nums">{{ s.value }}</div>
+                <div class="font-mono text-[0.5rem] text-slate-600 uppercase tracking-widest">{{ s.label }}</div>
+              </div>
+            }
+          </div>
         </div>
 
-        <!-- Business Card -->
-        <div class="relative max-w-2xl mx-auto mb-12 group">
-          
-          <!-- Glow Effect -->
-          <div class="absolute -inset-1 bg-gradient-to-r from-tech-blue via-purple-500 to-tech-blue rounded-2xl opacity-75 group-hover:opacity-100 blur-lg transition-opacity duration-500 animate-[levitate_4s_ease-in-out_infinite]"></div>
-          
-          <!-- Card Content -->
-          <div class="relative bg-gradient-to-br from-zinc-900 to-black border border-tech-blue/30 rounded-2xl p-8 sm:p-12 backdrop-blur-xl">
-            
-            <!-- Hologram Effect -->
-            <div class="absolute inset-0 bg-gradient-to-tr from-tech-blue/5 via-transparent to-purple-500/5 rounded-2xl pointer-events-none"></div>
+        <!-- ── EMAIL CARD ── -->
+        <a href="mailto:awerufin2@gmail.com?subject=Projet%20-%20Prise%20de%20contact&body=Bonjour%20Rufin%2C%0A%0AJe%20vous%20contacte%20concernant..."
+           class="group relative bg-[#0b0f1c] border border-slate-800 rounded-2xl p-6 overflow-hidden
+                  hover:border-cyan-500/40 hover:shadow-[0_0_40px_rgba(0,212,255,0.12)]
+                  transition-all duration-300 hover:scale-[1.02] cursor-pointer block">
 
-            <!-- Content -->
-            <div class="relative z-10">
-              
-              <!-- Name & Title -->
-              <h3 class="text-3xl sm:text-4xl font-bold text-white mb-2">
-                Rufin
-              </h3>
-              <p class="text-lg text-gray-400 mb-6">
-                Architecte Full-Stack | Formateur Tech
-              </p>
+          <!-- Shimmer on hover -->
+          <div class="absolute inset-0 bg-gradient-to-r from-transparent via-cyan-500/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 pointer-events-none"></div>
+          <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-cyan-600 to-cyan-300 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
 
-              <!-- Divider -->
-              <div class="w-20 h-1 bg-gradient-to-r from-tech-blue to-purple-500 mx-auto mb-6"></div>
-
-              <!-- Specialties -->
-              <div class="mb-8 space-y-2">
-                <p class="text-sm text-gray-500 font-mono">SPÉCIALITÉS</p>
-                <p class="text-white">
-                  Architecture Backend <span class="text-tech-blue">•</span> Spring Boot
-                </p>
-                <p class="text-white">
-                  Interfaces Métier <span class="text-tech-blue">•</span> Angular
-                </p>
-                <p class="text-white">
-                  DevOps <span class="text-tech-blue">•</span> Docker, AWS
-                </p>
+          <div class="flex items-center gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center flex-shrink-0 group-hover:bg-cyan-500/20 group-hover:border-cyan-500/40 group-hover:shadow-[0_0_20px_rgba(0,212,255,0.25)] transition-all duration-300">
+              <svg class="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                      d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              </svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="font-mono text-[0.6rem] text-slate-600 uppercase tracking-widest mb-1">Email professionnel</div>
+              <div class="font-mono font-bold text-white text-sm truncate group-hover:text-cyan-300 transition-colors duration-300">
+                awerufin2&#64;gmail.com
               </div>
+              <div class="font-mono text-[0.6rem] text-slate-500 mt-0.5">Réponse garantie sous 24h</div>
+            </div>
+            <svg class="w-5 h-5 text-slate-700 group-hover:text-cyan-400 group-hover:translate-x-1 transition-all duration-300 flex-shrink-0"
+                 fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+            </svg>
+          </div>
+        </a>
 
-              <!-- Contact Links -->
-              <div class="space-y-4 mb-8">
-                
-                <!-- Email -->
-                <div class="group/item">
-                  <button
-                    (click)="copyEmail()"
-                    class="w-full flex items-center justify-center gap-3 px-6 py-4 bg-tech-blue/10 border border-tech-blue/30 rounded-lg hover:bg-tech-blue hover:text-black transition-all duration-300 hover:shadow-[0_0_30px_rgba(0,212,255,0.5)]"
-                  >
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                    </svg>
-                    <span class="font-medium">rufin@example.com</span>
-                    @if (emailCopied()) {
-                      <span class="text-xs bg-green-500 text-black px-2 py-1 rounded">Copié!</span>
-                    }
+        <!-- ── WHATSAPP CARD ── -->
+        <a href="https://wa.me/237697847396?text=Bonjour%20Rufin%2C%20je%20vous%20contacte%20depuis%20votre%20portfolio%20concernant..."
+           target="_blank"
+           class="group relative bg-[#0b0f1c] border border-slate-800 rounded-2xl p-6 overflow-hidden
+                  hover:border-emerald-500/40 hover:shadow-[0_0_40px_rgba(0,255,136,0.1)]
+                  transition-all duration-300 hover:scale-[1.02] cursor-pointer block">
+
+          <div class="absolute inset-0 bg-gradient-to-r from-transparent via-emerald-500/4 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 pointer-events-none"></div>
+          <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-emerald-600 to-emerald-300 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+
+          <div class="flex items-center gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center flex-shrink-0 group-hover:bg-emerald-500/20 group-hover:border-emerald-500/40 group-hover:shadow-[0_0_20px_rgba(0,255,136,0.2)] transition-all duration-300">
+              <!-- WhatsApp SVG -->
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="#25D366">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+              </svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="font-mono text-[0.6rem] text-slate-600 uppercase tracking-widest mb-1">WhatsApp · Message direct</div>
+              <div class="font-mono font-bold text-white text-sm group-hover:text-emerald-300 transition-colors duration-300">
+                +237 697 847 396
+              </div>
+              <div class="font-mono text-[0.6rem] text-slate-500 mt-0.5">Discussion instantanée · Réponse rapide</div>
+            </div>
+            <svg class="w-5 h-5 text-slate-700 group-hover:text-emerald-400 group-hover:translate-x-1 transition-all duration-300 flex-shrink-0"
+                 fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+            </svg>
+          </div>
+        </a>
+
+        <!-- ── PHONE CARD ── -->
+        <a href="tel:+237697847396"
+           class="group relative bg-[#0b0f1c] border border-slate-800 rounded-2xl p-6 overflow-hidden
+                  hover:border-violet-500/40 hover:shadow-[0_0_40px_rgba(168,85,247,0.1)]
+                  transition-all duration-300 hover:scale-[1.02] cursor-pointer block">
+
+          <div class="absolute inset-0 bg-gradient-to-r from-transparent via-violet-500/4 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 pointer-events-none"></div>
+          <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-violet-600 to-violet-300 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+
+          <div class="flex items-center gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center flex-shrink-0 group-hover:bg-violet-500/20 group-hover:border-violet-500/40 group-hover:shadow-[0_0_20px_rgba(168,85,247,0.2)] transition-all duration-300">
+              <svg class="w-6 h-6 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                      d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+              </svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="font-mono text-[0.6rem] text-slate-600 uppercase tracking-widest mb-1">Appel direct</div>
+              <div class="font-mono font-bold text-white text-sm group-hover:text-violet-300 transition-colors duration-300">
+                +237 697 847 396
+              </div>
+              <div class="font-mono text-[0.6rem] text-slate-500 mt-0.5">Lun–Sam · 8h–20h (WAT)</div>
+            </div>
+            <div class="flex-shrink-0 flex flex-col items-end gap-1">
+              <div class="font-mono text-[0.5rem] text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full">
+                DISPONIBLE
+              </div>
+              <svg class="w-5 h-5 text-slate-700 group-hover:text-violet-400 group-hover:translate-x-1 transition-all duration-300"
+                   fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+              </svg>
+            </div>
+          </div>
+        </a>
+
+      </div>
+
+      <!-- ─── RIGHT : TERMINAL FORM ─── -->
+      <div class="bg-[#0b0f1c] border border-slate-800 rounded-2xl overflow-hidden"
+           [style.opacity]="show() ? '1':'0'"
+           [style.transform]="show() ? 'translateX(0)':'translateX(32px)'"
+           style="transition:all 0.7s 0.35s ease;">
+
+        <!-- Terminal bar -->
+        <div class="flex items-center gap-2 px-5 py-3.5 bg-slate-900/50 border-b border-slate-800/70">
+          <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
+          <span class="w-3 h-3 rounded-full bg-yellow-500/80"></span>
+          <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+          <span class="font-mono text-[0.6rem] text-slate-500 ml-3 tracking-widest">rufin&#64;portfolio ~ $ ./contact.sh</span>
+          <div class="ml-auto flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="font-mono text-[0.55rem] text-emerald-400">READY</span>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <form class="p-6 sm:p-7 space-y-5" (ngSubmit)="sendMessage()" #contactForm="ngForm">
+
+          <!-- Sent success state -->
+          @if (sent()) {
+            <div class="flex flex-col items-center justify-center py-12 text-center space-y-4" style="animation:fadeUp 0.5s ease;">
+              <div class="w-16 h-16 rounded-full bg-emerald-500/15 border-2 border-emerald-500 flex items-center justify-center shadow-[0_0_30px_rgba(0,255,136,0.4)]">
+                <svg class="w-8 h-8 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                </svg>
+              </div>
+              <div>
+                <div class="font-black text-xl text-white mb-2" style="font-family:'Syne',sans-serif;">Message envoyé !</div>
+                <p class="font-mono text-xs text-slate-400">Je vous réponds dans les 24h.<br>En attendant, vous pouvez aussi m'appeler directement.</p>
+              </div>
+              <a href="https://wa.me/237697847396" target="_blank"
+                 class="font-mono text-xs text-emerald-400 border border-emerald-500/30 px-4 py-2 rounded-lg hover:bg-emerald-500/10 transition-all duration-200">
+                💬 Ouvrir WhatsApp
+              </a>
+            </div>
+          }
+
+          @if (!sent()) {
+            <!-- Name -->
+            <div>
+              <label class="font-mono text-[0.62rem] text-slate-500 uppercase tracking-widest block mb-2">
+                <span class="text-cyan-500 mr-1">›</span> Votre nom
+              </label>
+              <input type="text" name="name" [ngModel]="formName()" (ngModelChange)="formName.set($event)" required
+                     placeholder="ex: Jean Dupont"
+                     class="w-full bg-slate-900/60 border border-slate-700/60 rounded-xl px-4 py-3.5
+                            font-mono text-sm text-white placeholder-slate-600
+                            focus:outline-none focus:border-cyan-500/60 focus:shadow-[0_0_0_3px_rgba(0,212,255,0.08)]
+                            hover:border-slate-600 transition-all duration-200"/>
+            </div>
+
+            <!-- Email -->
+            <div>
+              <label class="font-mono text-[0.62rem] text-slate-500 uppercase tracking-widest block mb-2">
+                <span class="text-cyan-500 mr-1">›</span> Votre email
+              </label>
+              <input type="email" name="email" [ngModel]="formEmail()" (ngModelChange)="formEmail.set($event)" required
+                     placeholder="ex: vous@exemple.com"
+                     class="w-full bg-slate-900/60 border border-slate-700/60 rounded-xl px-4 py-3.5
+                            font-mono text-sm text-white placeholder-slate-600
+                            focus:outline-none focus:border-cyan-500/60 focus:shadow-[0_0_0_3px_rgba(0,212,255,0.08)]
+                            hover:border-slate-600 transition-all duration-200"/>
+            </div>
+
+            <!-- Project type -->
+            <div>
+              <label class="font-mono text-[0.62rem] text-slate-500 uppercase tracking-widest block mb-2">
+                <span class="text-cyan-500 mr-1">›</span> Type de projet
+              </label>
+              <div class="flex flex-wrap gap-2">
+                @for (t of projectTypes(); track t) {
+                  <button type="button"
+                          (click)="selectType(t)"
+                          class="font-mono text-[0.65rem] px-3 py-2 rounded-lg border transition-all duration-200"
+                          [class]="selectedType() === t
+                            ? 'border-cyan-500/60 bg-cyan-500/10 text-cyan-300 shadow-[0_0_10px_rgba(0,212,255,0.15)]'
+                            : 'border-slate-700/50 text-slate-500 hover:border-slate-600 hover:text-slate-300'">
+                    {{ t }}
                   </button>
-                </div>
-
-                <!-- Social Links -->
-                <div class="grid grid-cols-2 gap-4">
-                  
-                  <!-- LinkedIn -->
-                  <a
-                    href="https://linkedin.com/in/rufin"
-                    target="_blank"
-                    class="flex items-center justify-center gap-2 px-6 py-4 bg-white/5 border border-white/20 rounded-lg hover:border-tech-blue/50 hover:bg-white/10 transition-all duration-300 hover:shadow-[0_0_20px_rgba(0,212,255,0.3)]"
-                  >
-                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-                    </svg>
-                    <span class="font-medium text-sm">LinkedIn</span>
-                  </a>
-
-                  <!-- GitHub -->
-                  <a
-                    href="https://github.com/rufin"
-                    target="_blank"
-                    class="flex items-center justify-center gap-2 px-6 py-4 bg-white/5 border border-white/20 rounded-lg hover:border-tech-blue/50 hover:bg-white/10 transition-all duration-300 hover:shadow-[0_0_20px_rgba(0,212,255,0.3)]"
-                  >
-                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                    </svg>
-                    <span class="font-medium text-sm">GitHub</span>
-                  </a>
-                </div>
-              </div>
-
-              <!-- Availability -->
-              <div class="bg-green-500/10 border border-green-500/30 rounded-lg p-4">
-                <div class="flex items-center justify-center gap-2 text-green-400">
-                  <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
-                  <span class="text-sm font-medium">Disponible pour nouveaux projets</span>
-                </div>
+                }
               </div>
             </div>
 
-            <!-- Corner Decorations -->
-            <div class="absolute top-0 left-0 w-20 h-20 border-t-2 border-l-2 border-tech-blue/30 rounded-tl-2xl"></div>
-            <div class="absolute bottom-0 right-0 w-20 h-20 border-b-2 border-r-2 border-tech-blue/30 rounded-br-2xl"></div>
-          </div>
-        </div>
+            <!-- Message -->
+            <div>
+              <label class="font-mono text-[0.62rem] text-slate-500 uppercase tracking-widest block mb-2">
+                <span class="text-cyan-500 mr-1">›</span> Votre message
+              </label>
+              <textarea name="message" [ngModel]="formMessage()" (ngModelChange)="formMessage.set($event)" required rows="4"
+                        placeholder="Décrivez votre projet, votre défi, ce que vous attendez..."
+                        class="w-full bg-slate-900/60 border border-slate-700/60 rounded-xl px-4 py-3.5
+                               font-mono text-sm text-white placeholder-slate-600 resize-none
+                               focus:outline-none focus:border-cyan-500/60 focus:shadow-[0_0_0_3px_rgba(0,212,255,0.08)]
+                               hover:border-slate-600 transition-all duration-200"></textarea>
+            </div>
 
-        <!-- Quote -->
-        <blockquote class="text-gray-400 text-lg max-w-2xl mx-auto mb-8">
-          "Vous avez un système métier à architecturer ? Un processus à optimiser ? 
-          Une équipe à former ?
-          <br/><br/>
-          <span class="text-tech-blue font-semibold">Parlons architecture, stack et livrables concrets.</span>"
-        </blockquote>
+            <!-- Submit -->
+            <button type="submit"
+                    class="group relative w-full flex items-center justify-center gap-3
+                           px-7 py-4 bg-cyan-400 text-slate-950 font-mono font-black
+                           text-sm rounded-xl overflow-hidden
+                           hover:scale-[1.02] hover:shadow-[0_0_50px_rgba(0,212,255,0.6)]
+                           transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                    [disabled]="sending()">
+              <span class="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700"></span>
+              @if (sending()) {
+                <svg class="relative w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"/>
+                </svg>
+                <span class="relative">Envoi en cours...</span>
+              } @else {
+                <span class="relative">$ send --message --now</span>
+                <svg class="relative w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                </svg>
+              }
+            </button>
 
-        <!-- Footer -->
-        <div class="text-gray-600 text-sm">
-          <p>© 2025 Rufin. Conçu avec Angular 21 & Tailwind CSS.</p>
-        </div>
+            <!-- Fallback hint -->
+            <p class="font-mono text-[0.58rem] text-slate-700 text-center">
+              Ou contactez directement :
+              <a href="mailto:awerufin2@gmail.com" class="text-cyan-600 hover:text-cyan-400 transition-colors mx-1">awerufin2&#64;gmail.com</a> ·
+              <a href="https://wa.me/237697847396" target="_blank" class="text-emerald-600 hover:text-emerald-400 transition-colors mx-1">WhatsApp</a>
+            </p>
+          }
+
+        </form>
       </div>
-    </section>
+
+    </div>
+
+    <!-- ════ BOTTOM : Availability + final punch ════ -->
+    <div class="mt-16 grid grid-cols-1 sm:grid-cols-3 gap-4"
+         [style.opacity]="show() ? '1':'0'"
+         style="transition:opacity 0.8s 0.7s ease;">
+
+      @for (info of availabilityInfo(); track info.label) {
+        <div class="group bg-[#0b0f1c] border border-slate-800 rounded-2xl p-5 text-center hover:border-cyan-500/25 transition-all duration-300">
+          <div class="text-2xl mb-2">{{ info.icon }}</div>
+          <div class="font-mono text-[0.62rem] text-slate-600 uppercase tracking-widest mb-1">{{ info.label }}</div>
+          <div class="font-mono font-bold text-sm group-hover:text-cyan-300 transition-colors duration-300" [class]="info.color">{{ info.value }}</div>
+        </div>
+      }
+
+    </div>
+
+  </div>
+</section>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800;900&family=Space+Mono&display=swap');
+  @keyframes cOrb{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(20px,-20px) scale(1.05)}}
+  @keyframes scanC{0%{top:-2px;opacity:0}10%{opacity:1}90%{opacity:1}100%{top:100%;opacity:0}}
+  @keyframes spinRing{to{transform:rotate(360deg)}}
+  @keyframes gradShift{0%,100%{filter:hue-rotate(0deg)}50%{filter:hue-rotate(30deg)}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+</style>

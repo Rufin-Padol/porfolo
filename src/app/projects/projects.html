@@ -1,133 +1,329 @@
-<section id="projects" class="relative min-h-screen py-8 sm:py-12 lg:py-20 overflow-x-hidden bg-gradient-to-b from-black via-blue-950/5 to-black">
-      
-      <!-- Particle Background -->
-      <canvas #particleCanvas class="absolute inset-0 opacity-20 pointer-events-none"></canvas>
+<section class="relative min-h-screen bg-[#04060f] overflow-hidden pb-32">
 
-      <!-- Floating Code Snippets -->
-      <div class="absolute inset-0 opacity-[0.02] pointer-events-none overflow-x-hidden hidden lg:block">
-        <div class="absolute top-20 left-10 animate-float-slow font-mono text-tech-blue text-xs">
-          <pre>{{ codeSnippets[0] }}</pre>
-        </div>
-        <div class="absolute top-40 right-20 animate-float-slower font-mono text-purple-400 text-xs">
-          <pre>{{ codeSnippets[1] }}</pre>
-        </div>
-        <div class="absolute bottom-40 left-1/4 animate-float font-mono text-green-400 text-xs">
-          <pre>{{ codeSnippets[2] }}</pre>
-        </div>
+  <!-- CANVAS -->
+  <canvas #projCanvas class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- AMBIENT -->
+  <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+    <div class="absolute -top-40 left-1/4 w-[700px] h-[700px] rounded-full bg-cyan-500/5 blur-[150px]" style="animation:orbQ 11s ease-in-out infinite;"></div>
+    <div class="absolute bottom-0 right-0 w-[500px] h-[500px] rounded-full bg-violet-600/7 blur-[120px]" style="animation:orbQ 8s ease-in-out infinite reverse;"></div>
+  </div>
+  <div class="absolute inset-0 z-0 pointer-events-none opacity-[0.018]"
+       style="background-image:linear-gradient(rgba(0,212,255,1) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,1) 1px,transparent 1px);background-size:55px 55px;"></div>
+
+  <div class="relative z-10 max-w-[1300px] mx-auto px-5 sm:px-8 lg:px-12 pt-28">
+
+    <!-- ════ HEADER ════ -->
+    <div class="text-center mb-20"
+         [style.opacity]="show() ? '1':'0'"
+         [style.transform]="show() ? 'translateY(0)':'translateY(24px)'"
+         style="transition:all 0.7s ease;">
+      <div class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border border-cyan-500/20 bg-cyan-500/5 mb-7">
+        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse shadow-[0_0_8px_#00d4ff]"></span>
+        <span class="font-mono text-xs text-cyan-400 tracking-[0.2em] uppercase">Projects · Code qui compte</span>
+        <span class="font-mono text-[0.55rem] text-slate-600 border border-slate-800 px-2 py-0.5 rounded">{{ projects().length }} réalisations</span>
       </div>
+      <h2 class="font-black leading-[0.88] tracking-[-0.04em] mb-5"
+          style="font-family:'Syne',sans-serif;font-size:clamp(2.8rem,6vw,5.5rem);">
+        <span class="bg-gradient-to-br from-white via-cyan-100 to-violet-300 bg-clip-text text-transparent">Ce que j'ai bâti</span>
+        <br>
+        <span class="text-slate-700 font-light tracking-normal" style="font-family:'Space Mono',monospace;font-size:clamp(0.7rem,1.4vw,0.95rem);">
+          // Chaque projet est une bataille. Chaque ligne de code, une décision.
+        </span>
+      </h2>
+      <p class="font-mono text-slate-500 text-sm max-w-2xl mx-auto leading-relaxed">
+        Ces projets ne sont pas des exercices scolaires. Ce sont des solutions réelles,
+        pour des problèmes réels, utilisées par de vraies personnes chaque jour.
+      </p>
+    </div>
 
-      <div class="relative z-10 max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-        
-        <!-- Header Section -->
-        <div class="text-center mb-6 sm:mb-12 lg:mb-16">
-          <div class="inline-block mb-2 sm:mb-4">
-            <span class="px-3 sm:px-4 py-1.5 sm:py-2 bg-tech-blue/10 border border-tech-blue/30 rounded-full text-tech-blue text-[10px] sm:text-sm font-mono animate-pulse">
-              💼 PORTFOLIO
-            </span>
+    <!-- ════ PROJECTS ════ -->
+    <div class="space-y-8">
+      @for (project of projects(); track project.id; let i = $index) {
+
+        <!-- PROJECT CARD -->
+        <div class="group relative bg-[#0b0f1c] border rounded-2xl overflow-hidden transition-all duration-500 cursor-pointer"
+             [class]="project.cardBorder + (selectedProject() === project.id ? ' ring-1 ring-cyan-500/30' : '')"
+             [style.opacity]="show() ? '1':'0'"
+             [style.transform]="show() ? 'translateY(0)':'translateY(32px)'"
+             [style.transition]="'opacity 0.6s '+(0.15+i*0.12)+'s, transform 0.6s '+(0.15+i*0.1)+'s, box-shadow 0.3s'"
+             [style.boxShadow]="selectedProject() === project.id ? '0 0 60px rgba(0,212,255,0.08)' : ''"
+             (click)="toggleProject(project.id)">
+
+          <!-- TOP ACCENT BAR -->
+          <div class="h-[3px] w-full" [class]="project.accentBar"></div>
+
+          <!-- MAIN ROW : preview + content -->
+          <div class="grid grid-cols-1 lg:grid-cols-[380px_1fr] xl:grid-cols-[440px_1fr]">
+
+            <!-- ── IMAGE SLIDER / WEBSITE PREVIEW ── -->
+            <div class="relative overflow-hidden bg-slate-950 min-h-[260px] lg:min-h-0 flex flex-col">
+
+              <!-- Status ribbon -->
+              <div class="absolute top-4 left-4 z-30 flex items-center gap-1.5 px-3 py-1.5 rounded-full font-mono text-[0.58rem] font-bold"
+                   [class]="project.statusBadge">
+                <span class="w-1.5 h-1.5 rounded-full animate-pulse" [class]="project.statusDot"></span>
+                {{ project.status }}
+              </div>
+
+              <!-- Year badge -->
+              <div class="absolute top-4 right-4 z-30 font-mono text-[0.55rem] text-slate-500 bg-slate-900/80 backdrop-blur px-2.5 py-1.5 rounded-lg border border-slate-800">
+                {{ project.year }} · {{ project.duration }}
+              </div>
+
+              <!-- ══ WEBSITE IFRAME PREVIEW (if siteUrl) ══ -->
+              @if (project.siteUrl) {
+                <div class="relative w-full flex-1 min-h-[260px] lg:min-h-full bg-white overflow-hidden">
+                  <!-- Browser chrome bar -->
+                  <div class="absolute top-0 left-0 right-0 z-20 flex items-center gap-1.5 px-3 py-2 bg-[#1e1e1e] border-b border-slate-800">
+                    <span class="w-2.5 h-2.5 rounded-full bg-red-500/80"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-yellow-500/80"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+                    <div class="flex-1 mx-2 bg-slate-800 rounded px-2 py-0.5 font-mono text-[0.55rem] text-slate-400 truncate">
+                      {{ project.siteUrl }}
+                    </div>
+                  </div>
+                  <iframe
+                    [src]="project.siteUrl"
+                    class="absolute inset-0 w-full h-full border-0 pointer-events-none"
+                    style="margin-top:30px;height:calc(100% - 30px);transform-origin:top left;transform:scale(0.6);width:167%;height:167%;"
+                    loading="lazy"
+                    sandbox="allow-same-origin allow-scripts"
+                    title="Aperçu site">
+                  </iframe>
+                  <!-- Click overlay to prevent iframe stealing clicks -->
+                  <div class="absolute inset-0 z-10" style="margin-top:30px;"></div>
+                  <!-- Gradient bottom -->
+                  <div class="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-[#0b0f1c] to-transparent z-20"></div>
+                </div>
+              }
+
+              <!-- ══ IMAGE SLIDER (if images array) ══ -->
+              @if (!project.siteUrl) {
+                <div class="relative w-full flex-1 min-h-[260px] lg:min-h-full overflow-hidden">
+                  <!-- SLIDES -->
+                  <div class="w-full h-full">
+                    @for (img of project.images; track img; let si = $index) {
+                      <img [src]="img" [alt]="project.name + ' ' + (si+1)"
+                           class="absolute inset-0 w-full h-full object-cover object-top transition-all duration-500"
+                           [style.opacity]="getSlideIndex(project.id) === si ? '1' : '0'"
+                           [style.transform]="getSlideIndex(project.id) === si ? 'scale(1.02)' : 'scale(1)'"/>
+                    }
+                  </div>
+
+                  <!-- Gradient overlay -->
+                  <div class="absolute inset-0 bg-gradient-to-t from-[#0b0f1c] via-[#0b0f1c]/30 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-transparent lg:to-[#0b0f1c] pointer-events-none"></div>
+
+                  <!-- Project number watermark -->
+                  <div class="absolute bottom-10 left-4 font-mono text-[3rem] font-black leading-none select-none opacity-10 text-white pointer-events-none">
+                    {{ ('0' + (i + 1)).slice(-2) }}
+                  </div>
+
+                  <!-- ── SLIDER CONTROLS (only if >1 image) ── -->
+                  @if (project.images.length > 1) {
+                    <!-- Prev -->
+                    <button class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-slate-900/80 backdrop-blur border border-slate-700 flex items-center justify-center hover:border-cyan-500/50 hover:bg-slate-800 transition-all duration-200"
+                            (click)="prevSlide(project.id, project.images.length, $event)">
+                      <svg class="w-4 h-4 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                      </svg>
+                    </button>
+                    <!-- Next -->
+                    <button class="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-slate-900/80 backdrop-blur border border-slate-700 flex items-center justify-center hover:border-cyan-500/50 hover:bg-slate-800 transition-all duration-200"
+                            (click)="nextSlide(project.id, project.images.length, $event)">
+                      <svg class="w-4 h-4 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                      </svg>
+                    </button>
+                    <!-- Dots -->
+                    <div class="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5">
+                      @for (img of project.images; track img; let di = $index) {
+                        <button class="rounded-full transition-all duration-300"
+                                [class]="getSlideIndex(project.id) === di
+                                  ? 'w-5 h-1.5 bg-cyan-400 shadow-[0_0_6px_rgba(0,212,255,0.8)]'
+                                  : 'w-1.5 h-1.5 bg-slate-600 hover:bg-slate-400'"
+                                (click)="setSlide(project.id, di, $event)">
+                        </button>
+                      }
+                    </div>
+                    <!-- Counter -->
+                    <div class="absolute bottom-3 right-3 z-20 font-mono text-[0.5rem] text-slate-600 bg-slate-900/60 px-1.5 py-0.5 rounded">
+                      {{ getSlideIndex(project.id) + 1 }}/{{ project.images.length }}
+                    </div>
+                  }
+                </div>
+              }
+            </div>
+
+            <!-- ── CONTENT ── -->
+            <div class="p-6 sm:p-7 flex flex-col gap-4">
+
+              <!-- Header -->
+              <div class="flex items-start justify-between gap-4">
+                <div class="flex-1">
+                  <!-- Category -->
+                  <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full mb-3 font-mono text-[0.6rem] font-bold uppercase tracking-widest"
+                       [class]="project.catBadge">
+                    <span>{{ project.catIcon }}</span>{{ project.category }}
+                  </div>
+                  <h3 class="font-black leading-tight mb-1.5 text-white"
+                      style="font-family:'Syne',sans-serif;font-size:clamp(1.2rem,2.5vw,1.6rem);letter-spacing:-0.03em;">
+                    {{ project.name }}
+                  </h3>
+                  <p class="font-mono text-xs text-slate-500 italic">{{ project.tagline }}</p>
+                </div>
+                <!-- Expand toggle -->
+                <div class="flex-shrink-0 w-8 h-8 rounded-full border border-slate-700 flex items-center justify-center transition-all duration-300"
+                     [class]="selectedProject() === project.id ? 'border-cyan-500/50 bg-cyan-500/10 rotate-180' : 'group-hover:border-slate-600'">
+                  <svg class="w-4 h-4 text-slate-500 transition-colors duration-300"
+                       [class]="selectedProject() === project.id ? 'text-cyan-400' : ''"
+                       fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- PROBLEM → SOLUTION hook -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="p-3.5 rounded-xl bg-red-500/5 border border-red-500/15">
+                  <div class="font-mono text-[0.55rem] text-red-400 uppercase tracking-widest mb-1.5">⚡ Le défi</div>
+                  <p class="font-mono text-xs text-slate-400 leading-relaxed">{{ project.challenge }}</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-emerald-500/5 border border-emerald-500/15">
+                  <div class="font-mono text-[0.55rem] text-emerald-400 uppercase tracking-widest mb-1.5">✓ La solution</div>
+                  <p class="font-mono text-xs text-slate-400 leading-relaxed">{{ project.solution }}</p>
+                </div>
+              </div>
+
+              <!-- METRICS ROW -->
+              <div class="flex flex-wrap gap-3">
+                @for (m of project.metrics; track m.label) {
+                  <div class="flex flex-col items-center px-4 py-2.5 rounded-xl bg-slate-900/60 border border-slate-800/60 min-w-[70px] group/m hover:border-cyan-500/30 transition-all duration-200">
+                    <span class="font-mono font-black text-xl tabular-nums leading-none group-hover/m:text-cyan-400 transition-colors duration-300"
+                          [class]="m.color || 'text-white'">{{ m.value }}</span>
+                    <span class="font-mono text-[0.52rem] text-slate-600 uppercase tracking-widest mt-1 text-center">{{ m.label }}</span>
+                  </div>
+                }
+              </div>
+
+              <!-- TECH STACK -->
+              <div class="flex flex-wrap gap-2">
+                @for (tag of project.stack; track tag) {
+                  <span class="font-mono text-[0.6rem] px-2.5 py-1 rounded border border-slate-700/50 bg-slate-800/30 text-slate-400 hover:border-cyan-500/30 hover:text-cyan-300 transition-all duration-200 cursor-default">
+                    {{ tag }}
+                  </span>
+                }
+              </div>
+
+              <!-- ACTION ROW -->
+              <div class="flex flex-wrap items-center gap-3 pt-1 border-t border-slate-800/40">
+                @if (project.liveUrl) {
+                  <a [href]="project.liveUrl" target="_blank" (click)="$event.stopPropagation()"
+                     class="inline-flex items-center gap-2 px-4 py-2 bg-cyan-400 text-slate-950 font-mono font-bold text-xs rounded-lg hover:scale-105 hover:shadow-[0_0_20px_rgba(0,212,255,0.5)] transition-all duration-200">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                    {{ project.liveLabel || 'Voir le projet' }}
+                  </a>
+                }
+                @if (project.demoUrl) {
+                  <a [href]="project.demoUrl" target="_blank" (click)="$event.stopPropagation()"
+                     class="inline-flex items-center gap-2 px-4 py-2 border border-slate-700 text-slate-400 font-mono text-xs rounded-lg hover:border-cyan-500/40 hover:text-cyan-300 transition-all duration-200">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    Voir démo
+                  </a>
+                }
+                <span class="font-mono text-[0.6rem] text-slate-700 ml-auto">
+                  {{ selectedProject() === project.id ? '▲ Réduire' : '▼ Voir détails' }}
+                </span>
+              </div>
+            </div>
           </div>
-          
-          <h2 class="text-2xl sm:text-4xl lg:text-6xl font-bold mb-2 sm:mb-4 lg:mb-6 px-4">
-            <span class="bg-gradient-to-r from-white via-tech-blue to-purple-400 bg-clip-text text-transparent animate-gradient">
-              {{ globalMetrics().deployed }}+ Projets
-            </span>
-            <br class="sm:hidden"/>
-            <span class="text-white text-xl sm:text-3xl lg:text-5xl"> En Production</span>
-          </h2>
-          
-          <p class="text-xs sm:text-lg lg:text-xl text-gray-400 max-w-3xl mx-auto px-4 leading-relaxed">
-            Des solutions métier complètes. De l'analyse UML au déploiement cloud.
-            <span class="block mt-1 sm:mt-2 text-tech-blue font-mono text-[10px] sm:text-base">Code → Test → Deploy → Impact</span>
-          </p>
+
+          <!-- ════ EXPANDED PANEL ════ -->
+          <div class="overflow-hidden transition-all duration-500"
+               [style.maxHeight]="selectedProject() === project.id ? '1000px' : '0px'"
+               [style.opacity]="selectedProject() === project.id ? '1' : '0'">
+            <div class="border-t border-slate-800/60 p-6 sm:p-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+
+              <!-- Features -->
+              <div>
+                <div class="font-mono text-[0.6rem] text-slate-600 uppercase tracking-widest mb-4 flex items-center gap-2">
+                  <div class="w-3 h-px bg-cyan-500"></div>Fonctionnalités
+                </div>
+                <div class="space-y-2">
+                  @for (f of project.features; track f) {
+                    <div class="flex items-start gap-2.5 font-mono text-xs">
+                      <span class="text-emerald-400 flex-shrink-0 mt-0.5">✓</span>
+                      <span class="text-slate-300">{{ f }}</span>
+                    </div>
+                  }
+                </div>
+              </div>
+
+              <!-- Architecture -->
+              <div>
+                <div class="font-mono text-[0.6rem] text-slate-600 uppercase tracking-widest mb-4 flex items-center gap-2">
+                  <div class="w-3 h-px bg-violet-500"></div>Architecture
+                </div>
+                <div class="space-y-2">
+                  @for (a of project.architecture; track a) {
+                    <div class="flex items-start gap-2.5 font-mono text-xs">
+                      <span class="text-violet-400 flex-shrink-0 mt-0.5">▸</span>
+                      <span class="text-slate-300">{{ a }}</span>
+                    </div>
+                  }
+                </div>
+              </div>
+
+              <!-- Impact -->
+              <div>
+                <div class="font-mono text-[0.6rem] text-slate-600 uppercase tracking-widest mb-4 flex items-center gap-2">
+                  <div class="w-3 h-px bg-emerald-500"></div>Impact réel
+                </div>
+                <div class="space-y-3">
+                  @for (imp of project.impact; track imp.text) {
+                    <div class="p-3 rounded-xl bg-emerald-500/5 border border-emerald-500/15">
+                      <div class="font-mono text-sm font-black" [class]="imp.color || 'text-emerald-400'">{{ imp.value }}</div>
+                      <div class="font-mono text-[0.62rem] text-slate-500 mt-0.5">{{ imp.text }}</div>
+                    </div>
+                  }
+                </div>
+              </div>
+
+            </div>
+          </div>
+
         </div>
+      }
+    </div>
 
-        <!-- Live Metrics Dashboard -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-4 mb-6 sm:mb-12 max-w-5xl mx-auto">
-          <div class="relative group">
-            <div class="absolute inset-0 bg-gradient-to-r from-tech-blue to-purple-500 rounded-lg sm:rounded-xl blur-lg opacity-0 group-hover:opacity-50 transition-opacity duration-500"></div>
-            <div class="relative bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-md border border-white/20 rounded-lg sm:rounded-xl p-2 sm:p-6 text-center hover:scale-105 transition-all duration-300">
-              <div class="text-xl sm:text-4xl font-bold text-tech-blue mb-0.5 sm:mb-2 font-mono">{{ globalMetrics().total }}</div>
-              <div class="text-[9px] sm:text-sm text-gray-400 uppercase tracking-wider">Total</div>
-              <div class="absolute top-1 right-1 w-1.5 h-1.5 sm:w-2 sm:h-2 bg-tech-blue rounded-full animate-ping"></div>
-            </div>
-          </div>
-
-          <div class="relative group">
-            <div class="absolute inset-0 bg-gradient-to-r from-green-400 to-emerald-500 rounded-lg sm:rounded-xl blur-lg opacity-0 group-hover:opacity-50 transition-opacity duration-500"></div>
-            <div class="relative bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-md border border-white/20 rounded-lg sm:rounded-xl p-2 sm:p-6 text-center hover:scale-105 transition-all duration-300">
-              <div class="text-xl sm:text-4xl font-bold text-green-400 mb-0.5 sm:mb-2 font-mono">{{ globalMetrics().deployed }}</div>
-              <div class="text-[9px] sm:text-sm text-gray-400 uppercase tracking-wider">Live</div>
-              <div class="absolute top-1 right-1 w-1.5 h-1.5 sm:w-2 sm:h-2 bg-green-400 rounded-full animate-pulse"></div>
-            </div>
-          </div>
-
-          <div class="relative group">
-            <div class="absolute inset-0 bg-gradient-to-r from-orange-400 to-yellow-500 rounded-lg sm:rounded-xl blur-lg opacity-0 group-hover:opacity-50 transition-opacity duration-500"></div>
-            <div class="relative bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-md border border-white/20 rounded-lg sm:rounded-xl p-2 sm:p-6 text-center hover:scale-105 transition-all duration-300">
-              <div class="text-xl sm:text-4xl font-bold text-orange-400 mb-0.5 sm:mb-2 font-mono">{{ globalMetrics().development }}</div>
-              <div class="text-[9px] sm:text-sm text-gray-400 uppercase tracking-wider">Dev</div>
-              <div class="absolute top-1 right-1 w-1.5 h-1.5 sm:w-2 sm:h-2 bg-orange-400 rounded-full animate-bounce"></div>
-            </div>
-          </div>
-
-          <div class="relative group">
-            <div class="absolute inset-0 bg-gradient-to-r from-purple-400 to-pink-500 rounded-lg sm:rounded-xl blur-lg opacity-0 group-hover:opacity-50 transition-opacity duration-500"></div>
-            <div class="relative bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-md border border-white/20 rounded-lg sm:rounded-xl p-2 sm:p-6 text-center hover:scale-105 transition-all duration-300">
-              <div class="text-xl sm:text-4xl font-bold text-purple-400 mb-0.5 sm:mb-2 font-mono">3K+</div>
-              <div class="text-[9px] sm:text-sm text-gray-400 uppercase tracking-wider">Users</div>
-              <div class="absolute top-1 right-1 w-1.5 h-1.5 sm:w-2 sm:h-2 bg-purple-400 rounded-full animate-ping"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Filters -->
-        <div class="flex flex-wrap justify-center gap-1.5 sm:gap-3 mb-6 sm:mb-12 px-2">
-          @for (filter of filters(); track filter.id) {
-            <button
-              (click)="setActiveFilter(filter.id)"
-              [class]="getFilterClasses(filter.id === activeFilter())"
-            >
-              <span class="hidden sm:inline text-sm sm:text-base">{{ filter.icon }}</span>
-              <span class="text-[10px] sm:text-sm font-bold">{{ filter.label }}</span>
-              <span class="ml-1 text-[9px] sm:text-xs opacity-70 font-mono">({{ filter.count }})</span>
-            </button>
-          }
-        </div>
-
-        <!-- Projects Grid -->
-        <div class="space-y-3 sm:space-y-4 lg:grid lg:grid-cols-2 lg:gap-6 lg:space-y-0">
-          @for (project of filteredProjects(); track project.id) {
-            <app-project-card 
-              [project]="project"
-              (viewDetails)="openProjectModal($event)"
-            />
-          }
-        </div>
-
-        <!-- Bottom CTA -->
-        <div class="mt-8 sm:mt-16 lg:mt-20 text-center">
-          <div class="inline-flex flex-col sm:flex-row items-center gap-2 sm:gap-4 px-4 sm:px-6 py-3 sm:py-4 bg-gradient-to-r from-white/5 to-white/10 border border-white/20 rounded-xl sm:rounded-2xl backdrop-blur-md">
-            <div class="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-tech-blue to-purple-500 rounded-full flex items-center justify-center animate-pulse">
-              <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
-              </svg>
-            </div>
-            <div class="text-center sm:text-left">
-              <p class="text-xs sm:text-base text-white font-bold mb-0.5 sm:mb-1">
-                Chaque projet = Une expertise acquise
-              </p>
-              <p class="text-[10px] sm:text-sm text-gray-400 font-mono">
-                De l'UML au cloud • Formation autodidacte continue
-              </p>
-            </div>
-          </div>
-        </div>
+    <!-- ════ BOTTOM CTA ════ -->
+    <div class="mt-20 text-center"
+         [style.opacity]="show() ? '1':'0'"
+         style="transition:opacity 0.8s 1.2s ease;">
+      <div class="inline-block bg-[#0b0f1c] border border-slate-800 rounded-2xl p-8 max-w-2xl w-full">
+        <div class="font-mono text-[0.6rem] text-slate-600 uppercase tracking-widest mb-3">// Prochain défi</div>
+        <h3 class="font-black text-2xl text-white mb-3" style="font-family:'Syne',sans-serif;letter-spacing:-0.03em;">
+          Vous avez un projet complexe ?
+        </h3>
+        <p class="font-mono text-xs text-slate-500 leading-relaxed mb-6">
+          J'ai appris à transformer des problèmes difficiles en solutions qui fonctionnent.<br>
+          Parlons de ce que vous voulez construire.
+        </p>
+        <a href="#contact"
+           class="group inline-flex items-center gap-3 px-7 py-3.5 bg-cyan-400 text-slate-950 font-mono font-bold text-sm rounded-lg hover:scale-105 hover:shadow-[0_0_40px_rgba(0,212,255,0.5)] transition-all duration-200 overflow-hidden relative">
+          <span class="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700"></span>
+          <span class="relative">$ contact --project --discuss</span>
+          <svg class="relative w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+          </svg>
+        </a>
       </div>
+    </div>
 
-      <!-- Project Detail Modal -->
-     <app-project-detail-modal
-  *ngIf="selectedProject()"
-  [project]="selectedProject()!"
-  (close)="closeProjectModal()"
-/>
+  </div>
+</section>
 
-    </section>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800;900&family=Space+Mono&display=swap');
+  @keyframes orbQ{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(20px,-25px) scale(1.04)}}
+</style>

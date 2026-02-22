@@ -1,3 +1,4 @@
+import { CommonModule } from '@angular/common';
 import {
   Component,
   signal,
@@ -6,6 +7,7 @@ import {
   ElementRef,
   OnDestroy,
 } from '@angular/core';
+import { RouterLink } from "@angular/router";
 
 // ─────────────────────────────────────────────
 // Interfaces
@@ -21,7 +23,7 @@ interface Particle {
 
 @Component({
   selector: 'app-hero',
-  imports: [],
+  imports: [CommonModule, RouterLink],
   templateUrl: './hero.html',
 })
 export class Hero implements AfterViewInit, OnDestroy {
@@ -40,25 +42,80 @@ export class Hero implements AfterViewInit, OnDestroy {
   ]);
 
   // ─── Tech Stack ────────────────────────────────────────────────
+  // techStack = signal<TechCard[]>([
+  //   { name: 'Spring Boot',  icon: '🍃', sub: 'REST · Security · JPA',  border: 'border-emerald-500/20', bg: 'bg-emerald-500/5',  glow: 'bg-emerald-500/8',  dot: 'bg-emerald-400' },
+  //   { name: 'Angular',      icon: '🔴', sub: 'Signals · RxJS · SSR',   border: 'border-red-500/20',     bg: 'bg-red-500/5',      glow: 'bg-red-500/8',      dot: 'bg-red-400' },
+  //   { name: 'UML · Merise', icon: '📐', sub: 'Architecture · DDD',      border: 'border-violet-500/20', bg: 'bg-violet-500/5',   glow: 'bg-violet-500/8',   dot: 'bg-violet-400' },
+  //   { name: 'AWS',          icon: '☁️', sub: 'EC2 · S3 · RDS · ECS',  border: 'border-amber-500/20',   bg: 'bg-amber-500/5',    glow: 'bg-amber-500/8',    dot: 'bg-amber-400' },
+  //   { name: 'Docker',       icon: '🐳', sub: 'Compose · CI/CD',         border: 'border-sky-500/20',     bg: 'bg-sky-500/5',      glow: 'bg-sky-500/8',      dot: 'bg-sky-400' },
+  //   { name: 'PostgreSQL',   icon: '🐘', sub: 'Modélisation · Perf',    border: 'border-blue-500/20',    bg: 'bg-blue-500/5',     glow: 'bg-blue-500/8',     dot: 'bg-blue-400' },
+  //   { name: 'Java',         icon: '☕', sub: 'OOP · Patterns · SOLID',  border: 'border-orange-500/20',  bg: 'bg-orange-500/5',   glow: 'bg-orange-500/8',   dot: 'bg-orange-400' },
+  //   { name: 'TypeScript',   icon: '🔷', sub: 'Typage strict · ESNext',  border: 'border-cyan-500/20',    bg: 'bg-cyan-500/5',     glow: 'bg-cyan-500/8',     dot: 'bg-cyan-400' },
+  //   { name: 'Git · GitHub', icon: '🔀', sub: 'GitFlow · PR · Reviews',  border: 'border-slate-500/20',   bg: 'bg-slate-500/5',    glow: 'bg-slate-500/8',    dot: 'bg-slate-400' },
+  //   { name: 'Tailwind CSS', icon: '🎨', sub: 'Design System · Tokens',  border: 'border-teal-500/20',    bg: 'bg-teal-500/5',     glow: 'bg-teal-500/8',     dot: 'bg-teal-400' },
+  //   { name: 'Redis',        icon: '⚡', sub: 'Cache · Sessions · Pub/Sub', border: 'border-red-600/20',   bg: 'bg-red-600/5',      glow: 'bg-red-600/8',      dot: 'bg-red-500' },
+  //   { name: 'Kubernetes',   icon: '⎈',  sub: 'Orchestration · Helm · K8s', border: 'border-blue-600/20',  bg: 'bg-blue-600/5',     glow: 'bg-blue-600/8',     dot: 'bg-blue-500' },
+  //   { name: 'Terraform',    icon: '🏗️', sub: 'IaC · AWS · Modules',       border: 'border-violet-600/20', bg: 'bg-violet-600/5',   glow: 'bg-violet-600/8',   dot: 'bg-violet-500' },
+  //   { name: 'Ansible',      icon: '🤖', sub: 'Automatisation · Playbooks', border: 'border-rose-500/20',   bg: 'bg-rose-500/5',     glow: 'bg-rose-500/8',     dot: 'bg-rose-400' },
+  //   { name: 'OAuth2 · JWT', icon: '🔐', sub: 'Auth · Keycloak · Sécurité', border: 'border-yellow-500/20', bg: 'bg-yellow-500/5',   glow: 'bg-yellow-500/8',   dot: 'bg-yellow-400' },
+  //   { name: 'Microservices',icon: '🔗', sub: 'DDD · API Gateway · Event',  border: 'border-indigo-500/20', bg: 'bg-indigo-500/5',   glow: 'bg-indigo-500/8',   dot: 'bg-indigo-400' },
+  //   { name: 'Figma',        icon: '🎭', sub: 'UI/UX · Prototyping · DS',   border: 'border-pink-500/20',   bg: 'bg-pink-500/5',     glow: 'bg-pink-500/8',     dot: 'bg-pink-400' },
+  // ]);
+
   techStack = signal<TechCard[]>([
-    { name: 'Spring Boot',  icon: '🍃', sub: 'REST · Security · JPA',  border: 'border-emerald-500/20', bg: 'bg-emerald-500/5',  glow: 'bg-emerald-500/8',  dot: 'bg-emerald-400' },
-    { name: 'Angular',      icon: '🔴', sub: 'Signals · RxJS · SSR',   border: 'border-red-500/20',     bg: 'bg-red-500/5',      glow: 'bg-red-500/8',      dot: 'bg-red-400' },
-    { name: 'UML · Merise', icon: '📐', sub: 'Architecture · DDD',      border: 'border-violet-500/20', bg: 'bg-violet-500/5',   glow: 'bg-violet-500/8',   dot: 'bg-violet-400' },
-    { name: 'AWS',          icon: '☁️', sub: 'EC2 · S3 · RDS · ECS',  border: 'border-amber-500/20',   bg: 'bg-amber-500/5',    glow: 'bg-amber-500/8',    dot: 'bg-amber-400' },
-    { name: 'Docker',       icon: '🐳', sub: 'Compose · CI/CD',         border: 'border-sky-500/20',     bg: 'bg-sky-500/5',      glow: 'bg-sky-500/8',      dot: 'bg-sky-400' },
-    { name: 'PostgreSQL',   icon: '🐘', sub: 'Modélisation · Perf',    border: 'border-blue-500/20',    bg: 'bg-blue-500/5',     glow: 'bg-blue-500/8',     dot: 'bg-blue-400' },
-    { name: 'Java',         icon: '☕', sub: 'OOP · Patterns · SOLID',  border: 'border-orange-500/20',  bg: 'bg-orange-500/5',   glow: 'bg-orange-500/8',   dot: 'bg-orange-400' },
-    { name: 'TypeScript',   icon: '🔷', sub: 'Typage strict · ESNext',  border: 'border-cyan-500/20',    bg: 'bg-cyan-500/5',     glow: 'bg-cyan-500/8',     dot: 'bg-cyan-400' },
-    { name: 'Git · GitHub', icon: '🔀', sub: 'GitFlow · PR · Reviews',  border: 'border-slate-500/20',   bg: 'bg-slate-500/5',    glow: 'bg-slate-500/8',    dot: 'bg-slate-400' },
-    { name: 'Tailwind CSS', icon: '🎨', sub: 'Design System · Tokens',  border: 'border-teal-500/20',    bg: 'bg-teal-500/5',     glow: 'bg-teal-500/8',     dot: 'bg-teal-400' },
-    { name: 'Redis',        icon: '⚡', sub: 'Cache · Sessions · Pub/Sub', border: 'border-red-600/20',   bg: 'bg-red-600/5',      glow: 'bg-red-600/8',      dot: 'bg-red-500' },
-    { name: 'Kubernetes',   icon: '⎈',  sub: 'Orchestration · Helm · K8s', border: 'border-blue-600/20',  bg: 'bg-blue-600/5',     glow: 'bg-blue-600/8',     dot: 'bg-blue-500' },
-    { name: 'Terraform',    icon: '🏗️', sub: 'IaC · AWS · Modules',       border: 'border-violet-600/20', bg: 'bg-violet-600/5',   glow: 'bg-violet-600/8',   dot: 'bg-violet-500' },
-    { name: 'Ansible',      icon: '🤖', sub: 'Automatisation · Playbooks', border: 'border-rose-500/20',   bg: 'bg-rose-500/5',     glow: 'bg-rose-500/8',     dot: 'bg-rose-400' },
-    { name: 'OAuth2 · JWT', icon: '🔐', sub: 'Auth · Keycloak · Sécurité', border: 'border-yellow-500/20', bg: 'bg-yellow-500/5',   glow: 'bg-yellow-500/8',   dot: 'bg-yellow-400' },
-    { name: 'Microservices',icon: '🔗', sub: 'DDD · API Gateway · Event',  border: 'border-indigo-500/20', bg: 'bg-indigo-500/5',   glow: 'bg-indigo-500/8',   dot: 'bg-indigo-400' },
-    { name: 'Figma',        icon: '🎭', sub: 'UI/UX · Prototyping · DS',   border: 'border-pink-500/20',   bg: 'bg-pink-500/5',     glow: 'bg-pink-500/8',     dot: 'bg-pink-400' },
-  ]);
+  { name: 'Spring Boot',  icon: 'devicon-spring-plain',        sub: 'REST · Security · JPA',  border: 'border-emerald-500/20', bg: 'bg-emerald-500/5', glow: 'bg-emerald-500/8', dot: 'bg-emerald-400' },
+
+  { name: 'Angular',      icon: 'devicon-angularjs-plain',     sub: 'Signals · RxJS · SSR',   border: 'border-red-500/20',     bg: 'bg-red-500/5',      glow: 'bg-red-500/8',      dot: 'bg-red-400' },
+
+  { name: 'UML · Merise', icon: 'devicon-unifiedmodelinglanguage-plain',
+                                                            sub: 'Architecture · DDD',      border: 'border-violet-500/20', bg: 'bg-violet-500/5',   glow: 'bg-violet-500/8',   dot: 'bg-violet-400' },
+
+  { name: 'AWS',          icon: 'devicon-amazonwebservices-plain-wordmark',
+                                                            sub: 'EC2 · S3 · RDS · ECS',    border: 'border-amber-500/20',   bg: 'bg-amber-500/5',    glow: 'bg-amber-500/8',    dot: 'bg-amber-400' },
+
+  { name: 'Docker',       icon: 'devicon-docker-plain',        sub: 'Compose · CI/CD',         border: 'border-sky-500/20',     bg: 'bg-sky-500/5',      glow: 'bg-sky-500/8',      dot: 'bg-sky-400' },
+
+  { name: 'PostgreSQL',   icon: 'devicon-postgresql-plain',   sub: 'Modélisation · Perf',     border: 'border-blue-500/20',    bg: 'bg-blue-500/5',     glow: 'bg-blue-500/8',     dot: 'bg-blue-400' },
+
+  { name: 'Java',         icon: 'devicon-java-plain',         sub: 'OOP · Patterns · SOLID',   border: 'border-orange-500/20',  bg: 'bg-orange-500/5',   glow: 'bg-orange-500/8',   dot: 'bg-orange-400' },
+
+  { name: 'TypeScript',   icon: 'devicon-typescript-plain',  sub: 'Typage strict · ESNext',   border: 'border-cyan-500/20',    bg: 'bg-cyan-500/5',     glow: 'bg-cyan-500/8',     dot: 'bg-cyan-400' },
+
+  { name: 'Git · GitHub', icon: 'devicon-github-original',   sub: 'GitFlow · PR · Reviews',   border: 'border-slate-500/20',   bg: 'bg-slate-500/5',    glow: 'bg-slate-500/8',    dot: 'bg-slate-400' },
+{
+  name: 'OAuth2 · JWT',
+  icon: 'devicon-keycloak-plain',
+  sub: 'Auth · Keycloak · Sécurité',
+  border: 'border-yellow-500/20',
+  bg: 'bg-yellow-500/5',
+  glow: 'bg-yellow-500/8',
+  dot: 'bg-yellow-400'
+},
+  { name: 'Tailwind CSS', icon: 'devicon-tailwindcss-plain', sub: 'Design System · Tokens',   border: 'border-teal-500/20',    bg: 'bg-teal-500/5',     glow: 'bg-teal-500/8',     dot: 'bg-teal-400' },
+
+  { name: 'Redis',        icon: 'devicon-redis-plain',       sub: 'Cache · Sessions · Pub/Sub',
+                                                            border: 'border-red-600/20',     bg: 'bg-red-600/5',      glow: 'bg-red-600/8',      dot: 'bg-red-500' },
+
+  { name: 'Kubernetes',   icon: 'devicon-kubernetes-plain', sub: 'Orchestration · Helm · K8s',
+                                                            border: 'border-blue-600/20',    bg: 'bg-blue-600/5',     glow: 'bg-blue-600/8',     dot: 'bg-blue-500' },
+
+  { name: 'Terraform',    icon: 'devicon-terraform-plain',  sub: 'IaC · AWS · Modules',
+                                                            border: 'border-violet-600/20', bg: 'bg-violet-600/5',   glow: 'bg-violet-600/8',   dot: 'bg-violet-500' },
+
+  { name: 'Ansible',      icon: 'devicon-ansible-plain',    sub: 'Automatisation · Playbooks',
+                                                            border: 'border-rose-500/20',   bg: 'bg-rose-500/5',     glow: 'bg-rose-500/8',     dot: 'bg-rose-400' },
+{
+  name: 'Microservices',
+  icon: 'devicon-spring-plain',
+  sub: 'DDD · API Gateway · Event',
+  border: 'border-indigo-500/20',
+  bg: 'bg-indigo-500/5',
+  glow: 'bg-indigo-500/8',
+  dot: 'bg-indigo-400'
+},
+  { name: 'Figma',        icon: 'devicon-figma-plain',      sub: 'UI/UX · Prototyping · DS',
+                                                            border: 'border-pink-500/20',   bg: 'bg-pink-500/5',     glow: 'bg-pink-500/8',     dot: 'bg-pink-400' },
+]);
 
   // ─── Pipeline ──────────────────────────────────────────────────
   pipelineSteps = signal<PipelineStep[]>([
